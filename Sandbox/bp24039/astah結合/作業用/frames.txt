@@ -1,0 +1,45 @@
+2.13 技の入れ替え	CombinedFragment	466	100	100.0	null	[習得済み・重複なし・3つ以内]
+2.13 技の入れ替え	CombinedFragment	442	418	293.09375	125.0	[true]
+2.6 イベント	Note	130	23	null	null	
+2.6 イベント	Note	1084	23	null	null	
+2.6 イベント	Note	1146	23	null	null	
+2.7 クイズ	CombinedFragment	548	534	335.09375	199.0	[正解]
+2.7 クイズ	CombinedFragment	958	418	293.09375	125.0	[正解]
+2.7 クイズ	Note	130	23	null	null	
+2.7 クイズ	InteractionUse	1392	60	null	null	
+2.7 クイズ	Note	1454	23	null	null	
+2.3 育成開始	CombinedFragment	-702	2446	1307.09375	1139.0	[中止]
+2.3 育成開始	CombinedFragment	1138	276	276.0	null	[技が3つで重複なし]
+2.3 育成開始	CombinedFragment	1430	278	153.0	125.0	[開始成功]
+2.3 育成開始	InteractionUse	1760	60	null	null	
+2.1 ユーザ登録	CombinedFragment	480	206	206.0	null	[形式が正しく，IDが未使用]
+2.1 ユーザ登録	CombinedFragment	562	418	293.09375	125.0	[token ≠ null]
+2.5 育成完了・途中切断	CombinedFragment	-162	1514	1237.09375	277.0	[WeekType = FINISHED（最後まで育成した）]
+2.5 育成完了・途中切断	CombinedFragment	624	114	114.0	null	[保存成功]
+2.5 育成完了・途中切断	CombinedFragment	614	418	293.09375	125.0	[保存成功]
+2.8 マッチメイキング	CombinedFragment	82	1264	895.09375	369.0	[待機中の相手が見つかった]
+2.8 マッチメイキング	InteractionUse	888	60	null	null	
+2.4 週ごとの流れ	CombinedFragment	130	1210	1210.0	null	[WeekType ≠ FINISHED]
+2.4 週ごとの流れ	CombinedFragment	362	218	123.0	95.0	[SMALL_EVENT]
+2.4 週ごとの流れ	CombinedFragment	596	708	708.0	null	[獲得ポイントがある]
+2.4 週ごとの流れ	CombinedFragment	874	100	100.0	null	[正しい配分]
+2.4 週ごとの流れ	CombinedFragment	990	278	153.0	125.0	[true]
+2.4 週ごとの流れ	InteractionUse	396	60	null	null	
+2.4 週ごとの流れ	InteractionUse	498	60	null	null	
+2.4 週ごとの流れ	Note	1356	23	null	null	
+2.9 バトル	CombinedFragment	366	170	170.0	null	[参加者が2人そろった]
+2.9 バトル	CombinedFragment	690	1762	1762.0	null	[isFinished() = false]
+2.9 バトル	CombinedFragment	908	462	245.0	217.0	[プレイヤー1]
+2.9 バトル	CombinedFragment	1386	330	330.0	null	[リアクションが送られた]
+2.9 バトル	CombinedFragment	1884	302	302.0	null	[行動順に2回]
+2.9 バトル	CombinedFragment	1964	186	107.0	79.0	[攻撃技]
+2.9 バトル	CombinedFragment	2576	266	266.0	null	[切断を検知した]
+2.9 バトル	Note	130	23	null	null	
+2.9 バトル	InteractionUse	2514	60	null	null	
+2.12 アプリケーションサーバへの接続（トークン検証）	CombinedFragment	402	400	261.09375	139.0	[検証成功]
+2.12 アプリケーションサーバへの接続（トークン検証）	Note	130	23	null	null	
+2.2 ログインする	CombinedFragment	420	160	160.0	null	[認証成功]
+2.2 ログインする	CombinedFragment	456	418	293.09375	125.0	[token ≠ null]
+2.14 対戦する教授の選択	CombinedFragment	220	510	385.09375	125.0	[育成済みの教授が1人以上いる]
+2.14 対戦する教授の選択	InteractionUse	746	60	null	null	
+2.10 対戦結果表示	CombinedFragment	236	312	312.0	null	[両プレイヤー]

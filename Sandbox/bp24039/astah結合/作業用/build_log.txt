@@ -1,0 +1,36 @@
+deleted old package
+  frame not resized: 2.1 ユーザ登録 com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.1 ユーザ登録 (h=1058)
+  frame not resized: 2.2 ログインする com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.2 ログインする (h=952)
+  frame not resized: 2.12 アプリケーションサーバへの接続（トークン検証） com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.12 アプリケーションサーバへの接続（トークン検証） (h=858)
+  frame not resized: 2.6 イベント com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.6 イベント (h=1198)
+  frame not resized: 2.7 クイズ com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.7 クイズ (h=1586)
+  frame not resized: 2.5 育成完了・途中切断 com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.5 育成完了・途中切断 (h=1470)
+  frame not resized: 2.4 週ごとの流れ com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.4 週ごとの流れ (h=1564)
+  frame not resized: 2.3 育成開始 com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.3 育成開始 (h=1924)
+  frame not resized: 2.13 技の入れ替え com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.13 技の入れ替え (h=1030)
+  no class SystemMessageManager (2.10 対戦結果表示)
+  frame not resized: 2.10 対戦結果表示 com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.10 対戦結果表示 (h=862)
+  no class SystemMessageManager (2.9 バトル)
+  frame not resized: 2.9 バトル com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.9 バトル (h=3048)
+  frame not resized: 2.8 マッチメイキング com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.8 マッチメイキング (h=1402)
+  no class RankingManager (2.11 ランキング表示)
+  no class Ranking (2.11 ランキング表示)
+  frame not resized: 2.11 ランキング表示 com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.11 ランキング表示 (h=660)
+  frame not resized: 2.14 対戦する教授の選択 com.change_vision.jude.api.inf.exception.InvalidEditingException: Parameter should be set correctly.
+built 2.14 対戦する教授の選択 (h=848)
+old sequence diagrams: 0
+saved C:\Users\yuuki\Desktop\大学\情報実験\astah結合\D班_統合_修正版.asta
+exported images
