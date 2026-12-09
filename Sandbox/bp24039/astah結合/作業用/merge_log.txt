@@ -1,0 +1,18 @@
+rename 09_bp24011_アプリケーションサーバ_育成_v43.asta: クラス図0（bp24011 育成）
+rename 10_bp24040_client管理サーバ.asta: クラス図0（bp24040 クライアント管理サーバ）
+rename 11_bp24040_クラス図.asta: クラス図0（bp24040）
+rename 11_bp24040_クラス図.asta: クラス図1（bp24040）
+rename 12_bp24050_networkControl.asta: クラス図0（bp24050 アプリ）
+merged 02_bp24009_Auth.asta diagrams=3
+merged 03_bp24009_MatchMaking_ID振り直し.asta diagrams=4
+merged 04_bp24009_MatchingSTM.asta diagrams=5
+merged 05_bp24009_LoginSeq.asta diagrams=6
+merged 06_bp24009_RegisterSeq_ID振り直し.asta diagrams=7
+merged 07_bp24009_VerifyTokenSeq.asta diagrams=8
+merged 08_bp24009_MatchingSeq.asta diagrams=9
+merged 09_bp24011_アプリケーションサーバ_育成_v43.asta diagrams=14
+merged 10_bp24040_client管理サーバ.asta diagrams=15
+merged 11_bp24040_クラス図.asta diagrams=22
+merged 12_bp24050_networkControl.asta diagrams=23
+merged 13_bp24103_対戦.asta diagrams=28
+saved C:/Users/yuuki/Desktop/大学/情報実験/astah結合/D班_統合.asta
