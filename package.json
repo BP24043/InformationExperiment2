@@ -1,0 +1,26 @@
+{
+  "name": "informationexperiment2",
+  "version": "1.0.0",
+  "description": "```powershell\r cd \"C:\\任意のフォルダ\"\r git clone https://github.com/BP24043/InformationExperiment2\r ```",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BP24043/InformationExperiment2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/BP24043/InformationExperiment2/issues"
+  },
+  "homepage": "https://github.com/BP24043/InformationExperiment2#readme",
+  "engines": {
+    "node": "22.x || 24.x"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}
