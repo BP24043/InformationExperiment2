@@ -1,0 +1,16 @@
+fill.color = #FFFFFF
+stereotype_visibility = true
+line.color = #000000
+visibility = true
+operand.1.length = 195.09375
+guard.1.point.x = -30.0
+operand.2.length = 10.0
+guard.1.point.y = 187.09375
+line.type = line
+font.color = #000000
+rect.type = null
+line.width = 1
+constraint_visibility = true
+notation_type = normal
+auto_resize = true
+loc=Point2D.Double[-40.0, 160.0] h=205.09375 type=CombinedFragment
