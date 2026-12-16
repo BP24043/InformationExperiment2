@@ -13,10 +13,19 @@ class TrainingDBAccessor {
     }
 
     async findSkill(skillId) {
-        return this.pool.query('SELECT * FROM skills WHERE Skill_id = $1', [skillId]);
+        return this.pool.query('SELECT * FROM skills WHERE skill_id = $1', [skillId]);
     }
 
     async findEvent(eventId) {
-        return this.pool.query('SELECT * FROM event_choices WHERE Event_id = $1', [eventId]);
+        return this.pool.query('SELECT * FROM event_choices WHERE event_id = $1', [eventId]);
     }
+
+    async findQuiz(week) {
+        return this.pool.query('SELECT * FROM quizzes WHERE week = $1', [week]);
+    }
+
+    async findProfessor(professorName) {
+        return this.pool.query('SELECT * FROM professors WHERE name = $1', [professorName]);
+    }
+
 }
