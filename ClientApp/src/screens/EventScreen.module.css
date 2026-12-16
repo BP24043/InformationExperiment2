@@ -1,0 +1,65 @@
+.banner {
+  position: absolute;
+  left: 40px;
+  top: 26px;
+  width: 1200px;
+  height: 80px;
+  padding: 0 26px;
+  font-size: 30px;
+}
+
+.choice {
+  position: absolute;
+  top: 160px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--navy);
+  transition: transform 0.1s;
+}
+
+.choice:hover {
+  transform: translateY(-6px);
+}
+
+.choiceName {
+  height: 106px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 5px solid var(--navy);
+  border-radius: 20px;
+  box-shadow: 0 7px 0 var(--navy);
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.effects {
+  height: 96px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 18px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.effects em {
+  color: var(--pink);
+  font-style: normal;
+}
+
+.comment {
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}

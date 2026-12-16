@@ -1,0 +1,141 @@
+.photoShade {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 28, 80, 0.28);
+}
+
+.logo {
+  position: absolute;
+  left: 535px;
+  top: 8px;
+  width: 210px;
+  height: 106.3px;
+  filter: drop-shadow(0 4px 0 rgba(31, 42, 116, 0.15));
+}
+
+.banner {
+  position: absolute;
+  left: 190px;
+  top: 128px;
+  width: 900px;
+  height: 83px;
+  font-size: 34px;
+}
+
+.modeCard {
+  position: absolute;
+  top: 240px;
+  width: 420px;
+  height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 5px solid var(--navy);
+  border-radius: 32px;
+  box-shadow: 0 10px 0 var(--navy);
+  color: #fff;
+  transition: transform 0.1s;
+}
+
+.modeCard:hover:not(:disabled) {
+  transform: translateY(-5px);
+}
+
+.train {
+  left: 180px;
+  background: linear-gradient(180deg, #3399ff, #000000);
+}
+
+.battle {
+  left: 680px;
+  background: linear-gradient(180deg, #ff3333, #11131f);
+  border-color: #0b0e1a;
+  box-shadow: 0 10px 0 #0b0e1a;
+  font-family: var(--font-real);
+}
+
+.battle .modeName {
+  color: var(--gold2);
+}
+
+.battle:disabled {
+  background: linear-gradient(160deg, #9a9ea8, #5c616d);
+  color: #e9eaee;
+}
+
+.battle:disabled .modeName {
+  color: #e9eaee;
+}
+
+.modeIcon {
+  width: 62px;
+  height: 62px;
+}
+
+.modeName {
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+.modeText {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.meta {
+  position: absolute;
+  left: 0;
+  top: 526px;
+  width: 1280px;
+  height: 25px;
+  color: #fff;
+  font-size: 17px;
+  line-height: 25px;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.rankingButton {
+  position: absolute;
+  left: 515px;
+  top: 568px;
+  width: 250px;
+  height: 58px;
+  font-size: 20px;
+}
+
+.trophy {
+  width: 26px;
+  height: 26px;
+}
+
+.userTag {
+  position: absolute;
+  left: 24px;
+  top: 648px;
+  width: 209.2px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 999px;
+  box-shadow: 0 5px 0 var(--navy);
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.backButton {
+  position: absolute;
+  left: 1070.4px;
+  top: 648px;
+  width: 185.6px;
+  height: 50px;
+}

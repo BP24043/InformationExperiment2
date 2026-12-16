@@ -1,39 +1,233 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import GameStage from "./components/GameStage.jsx";
 import LoginScreen from "./screens/LoginScreen.jsx";
 import RegisterScreen from "./screens/RegisterScreen.jsx";
+import TitleScreen from "./screens/TitleScreen.jsx";
+import ModeSelectScreen from "./screens/ModeSelectScreen.jsx";
+import TrainingProfessorSelectScreen from "./screens/TrainingProfessorSelectScreen.jsx";
+import SkillSelectScreen from "./screens/SkillSelectScreen.jsx";
+import TrainingScreen from "./screens/TrainingScreen.jsx";
+import EventScreen from "./screens/EventScreen.jsx";
+import QuizScreen from "./screens/QuizScreen.jsx";
+import AllocationScreen from "./screens/AllocationScreen.jsx";
+import TrainingResultScreen from "./screens/TrainingResultScreen.jsx";
+import BattleProfessorSelectScreen from "./screens/BattleProfessorSelectScreen.jsx";
+import MatchingScreen from "./screens/MatchingScreen.jsx";
+import BattleScreen from "./screens/BattleScreen.jsx";
+import BattleResultScreen from "./screens/BattleResultScreen.jsx";
+import RankingScreen from "./screens/RankingScreen.jsx";
+import { DUMMY_TRAINING } from "./data/dummyData.js";
+import { PROFESSORS } from "./data/professors.js";
 
 const SCREEN = Object.freeze({
   LOGIN: "login",
   REGISTER: "register",
+  TITLE: "title",
+  MODE_SELECT: "modeSelect",
+  TRAINING_PROFESSOR_SELECT: "trainingProfessorSelect",
+  SKILL_SELECT: "skillSelect",
+  TRAINING: "training",
+  EVENT: "event",
+  QUIZ: "quiz",
+  ALLOCATION: "allocation",
+  TRAINING_RESULT: "trainingResult",
+  BATTLE_PROFESSOR_SELECT: "battleProfessorSelect",
+  MATCHING: "matching",
+  BATTLE: "battle",
+  BATTLE_RESULT: "battleResult",
+  RANKING: "ranking",
 });
 
+/* 仮：大イベント（クイズ）がある週．班で決まった週に合わせて変更する */
+const FIXED_EVENT_WEEKS = { 6: "中間テスト", 14: "期末テスト" };
+
+/* 開発中だけ、アドレスの最後に #training のように画面名を付けるとその画面から始められる */
+const firstScreen = () => {
+  const name = window.location.hash.slice(1);
+  return import.meta.env.DEV && Object.values(SCREEN).includes(name) ? name : SCREEN.LOGIN;
+};
+
 function ScreenManager({ onLogin }) {
-  const [currentScreen, setCurrentScreen] = useState(SCREEN.LOGIN);
+  const [currentScreen, setCurrentScreen] = useState(firstScreen);
+  const [previousScreen, setPreviousScreen] = useState(SCREEN.MODE_SELECT);
+  const [selectedTypeId, setSelectedTypeId] = useState("yamazaki");
+  const [selectedSkillIds, setSelectedSkillIds] = useState(DUMMY_TRAINING.skillIds);
+  const [week, setWeek] = useState(1);
+  const [isMatched, setIsMatched] = useState(false);
 
   const moveToScreen = (screenName) => {
+    if (screenName === SCREEN.MATCHING) {
+      setIsMatched(false);
+    }
+    setPreviousScreen(currentScreen);
     setCurrentScreen(screenName);
   };
 
-  switch (currentScreen) {
-    case SCREEN.REGISTER:
-      return (
-        <RegisterScreen
-          onMoveToLogin={() => moveToScreen(SCREEN.LOGIN)}
-        />
-      );
+  useEffect(() => {
+    if (import.meta.env.DEV) {
+      window.history.replaceState(null, "", `#${currentScreen}`);
+    }
+  }, [currentScreen]);
 
-    case SCREEN.LOGIN:
-      return (
-        <LoginScreen
-          onLogin={onLogin}
-          onMoveToRegister={() => moveToScreen(SCREEN.REGISTER)}
-          errorMessage=""
-        />
-      );
+  /* 仮：サーバとつなぐまでは、3秒でマッチングしたことにして対戦画面へ進む */
+  useEffect(() => {
+    if (currentScreen !== SCREEN.MATCHING) {
+      return undefined;
+    }
+    const matchTimer = setTimeout(() => setIsMatched(true), 3000);
+    const battleTimer = setTimeout(() => setCurrentScreen(SCREEN.BATTLE), 4500);
+    return () => {
+      clearTimeout(matchTimer);
+      clearTimeout(battleTimer);
+    };
+  }, [currentScreen]);
 
-    default:
-      return <p>指定された画面がありません。</p>;
-  }
+  const training = {
+    ...DUMMY_TRAINING,
+    typeId: selectedTypeId,
+    status: PROFESSORS[selectedTypeId].baseStatus,
+    skillIds: selectedSkillIds,
+    week,
+  };
+  const fixedEventName = FIXED_EVENT_WEEKS[week];
+
+  const renderScreen = () => {
+    switch (currentScreen) {
+      case SCREEN.REGISTER:
+        return (
+          <RegisterScreen
+            onRegister={() => moveToScreen(SCREEN.TITLE)}
+            onMoveToLogin={() => moveToScreen(SCREEN.LOGIN)}
+          />
+        );
+
+      case SCREEN.LOGIN:
+        return (
+          <LoginScreen
+            onLogin={(userId, password) => {
+              onLogin(userId, password);
+              moveToScreen(SCREEN.TITLE);
+            }}
+            onMoveToRegister={() => moveToScreen(SCREEN.REGISTER)}
+            errorMessage=""
+          />
+        );
+
+      case SCREEN.TITLE:
+        return (
+          <TitleScreen
+            onStartGame={() => moveToScreen(SCREEN.MODE_SELECT)}
+            onLogout={() => moveToScreen(SCREEN.LOGIN)}
+          />
+        );
+
+      case SCREEN.MODE_SELECT:
+        return (
+          <ModeSelectScreen
+            onSelectTraining={() => moveToScreen(SCREEN.TRAINING_PROFESSOR_SELECT)}
+            onSelectBattle={() => moveToScreen(SCREEN.BATTLE_PROFESSOR_SELECT)}
+            onOpenRanking={() => moveToScreen(SCREEN.RANKING)}
+            onReturnToTitle={() => moveToScreen(SCREEN.TITLE)}
+          />
+        );
+
+      case SCREEN.TRAINING_PROFESSOR_SELECT:
+        return (
+          <TrainingProfessorSelectScreen
+            initialTypeId={selectedTypeId}
+            onSelectProfessor={(typeId) => {
+              setSelectedTypeId(typeId);
+              moveToScreen(SCREEN.SKILL_SELECT);
+            }}
+            onBack={() => moveToScreen(SCREEN.MODE_SELECT)}
+          />
+        );
+
+      case SCREEN.SKILL_SELECT:
+        return (
+          <SkillSelectScreen
+            typeId={selectedTypeId}
+            onDecideSkills={(skillIds) => {
+              setSelectedSkillIds(skillIds);
+              setWeek(1);
+              moveToScreen(SCREEN.TRAINING);
+            }}
+            onBack={() => moveToScreen(SCREEN.TRAINING_PROFESSOR_SELECT)}
+          />
+        );
+
+      case SCREEN.TRAINING:
+        return (
+          <TrainingScreen
+            training={training}
+            fixedEvent={fixedEventName ? { name: fixedEventName, points: 10 } : null}
+            onSelectEvent={() => moveToScreen(SCREEN.EVENT)}
+            onStartFixedEvent={() => moveToScreen(SCREEN.QUIZ)}
+            onQuitTraining={() => moveToScreen(SCREEN.MODE_SELECT)}
+          />
+        );
+
+      case SCREEN.EVENT:
+        return <EventScreen onSelectChoice={() => moveToScreen(SCREEN.ALLOCATION)} />;
+
+      case SCREEN.QUIZ:
+        return <QuizScreen onAnswer={() => moveToScreen(SCREEN.ALLOCATION)} />;
+
+      case SCREEN.ALLOCATION:
+        return (
+          <AllocationScreen
+            training={training}
+            onAllocate={() => {
+              if (week >= DUMMY_TRAINING.totalWeeks) {
+                moveToScreen(SCREEN.TRAINING_RESULT);
+                return;
+              }
+              setWeek(week + 1);
+              moveToScreen(SCREEN.TRAINING);
+            }}
+          />
+        );
+
+      case SCREEN.TRAINING_RESULT:
+        return <TrainingResultScreen onSaveProfessor={() => moveToScreen(SCREEN.MODE_SELECT)} />;
+
+      case SCREEN.BATTLE_PROFESSOR_SELECT:
+        return (
+          <BattleProfessorSelectScreen
+            onRequestRandomMatch={() => moveToScreen(SCREEN.MATCHING)}
+            onBack={() => moveToScreen(SCREEN.MODE_SELECT)}
+          />
+        );
+
+      case SCREEN.MATCHING:
+        return <MatchingScreen isMatched={isMatched} onCancelMatch={() => moveToScreen(SCREEN.BATTLE_PROFESSOR_SELECT)} />;
+
+      case SCREEN.BATTLE:
+        return (
+          <BattleScreen
+            onSelectSkill={() => moveToScreen(SCREEN.BATTLE_RESULT)}
+            onSendReaction={(type) => console.log("リアクション:", type)}
+          />
+        );
+
+      case SCREEN.BATTLE_RESULT:
+        return (
+          <BattleResultScreen
+            onBattleAgain={() => moveToScreen(SCREEN.MATCHING)}
+            onOpenRanking={() => moveToScreen(SCREEN.RANKING)}
+            onReturnToTitle={() => moveToScreen(SCREEN.MODE_SELECT)}
+          />
+        );
+
+      case SCREEN.RANKING:
+        return <RankingScreen onBack={() => moveToScreen(previousScreen)} />;
+
+      default:
+        return <p>指定された画面がありません。</p>;
+    }
+  };
+
+  return <GameStage>{renderScreen()}</GameStage>;
 }
 
 export default ScreenManager;

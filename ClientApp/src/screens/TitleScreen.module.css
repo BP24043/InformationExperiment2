@@ -1,0 +1,111 @@
+.screen {
+  background: repeating-conic-gradient(from 0deg at 50% 40%, #c3e8fc 0deg 8deg, #d9f2fe 8deg 16deg);
+}
+
+.miyoshi,
+.yamazaki {
+  position: absolute;
+}
+
+.miyoshi {
+  left: 0;
+  top: 80px;
+  width: 502.6px;
+  height: 640px;
+}
+
+.yamazaki {
+  left: 777px;
+  top: 55px;
+  width: 502.6px;
+  height: 665.4px;
+}
+
+.logo {
+  position: absolute;
+  left: 345px;
+  top: 40px;
+  width: 590px;
+  height: 298.8px;
+  filter: drop-shadow(0 4px 0 rgba(31, 42, 116, 0.15));
+}
+
+.startButton {
+  position: absolute;
+  left: 427px;
+  top: 452px;
+  width: 433px;
+  height: 98px;
+  font-size: 34px;
+}
+
+.logoutButton {
+  position: absolute;
+  left: 1100px;
+  top: 30px;
+  width: 160px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 25px;
+  box-shadow: 0 5px 0 var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.logoutButton:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--navy);
+}
+
+.whoBox {
+  position: absolute;
+  left: 10px;
+  top: 631.9px;
+  width: 170px;
+  height: 78.1px;
+  background: #fff;
+  border: 3px solid var(--navy);
+  border-radius: 12px;
+}
+
+.avatar {
+  position: absolute;
+  left: 11px;
+  top: 5.1px;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow);
+  border: 4px solid var(--navy);
+  border-radius: 50%;
+}
+
+.avatarIcon {
+  width: 30px;
+  height: 30px;
+}
+
+.whoLabel {
+  position: absolute;
+  left: 81px;
+  top: 11px;
+  font-size: 12px;
+  line-height: 17px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.whoName {
+  position: absolute;
+  left: 81px;
+  top: 28px;
+  font-size: 20px;
+  line-height: 29px;
+  white-space: nowrap;
+}

@@ -1,0 +1,257 @@
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&family=DotGothic16&family=Noto+Serif+JP:wght@600;800&display=swap");
+
+:root {
+  --navy: #1f2a74;
+  --sky: #bfe7fb;
+  --pink: #e8336f;
+  --pink2: #ff5c93;
+  --yellow: #ffd23f;
+  --blue: #2a8fd8;
+  --gold: #d8b25a;
+  --gold2: #f3d98c;
+  --font-pop: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+  --font-real: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-pixel: "DotGothic16", "MS Gothic", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1440;
+}
+
+body {
+  font-family: var(--font-pop);
+  font-weight: 700;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+input {
+  font: inherit;
+}
+
+img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ===== 画面枠（1280×720） ===== */
+.game-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.game-frame {
+  position: relative;
+  flex: none;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  transform-origin: center;
+  user-select: none;
+  background: var(--sky);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: screen-fade 0.25s ease;
+}
+
+@keyframes screen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 育成側（ポップ） */
+.screen.pop {
+  background: var(--sky);
+  color: var(--navy);
+  font-family: var(--font-pop);
+}
+
+/* 対戦側（リアル） */
+.screen.real {
+  background: #0b0f1d;
+  color: #eef0f7;
+  font-family: var(--font-real);
+}
+
+/* 対戦画面（ドット文字） */
+.screen.pixel {
+  background: #0b0f1d;
+  color: #151c22;
+  font-family: var(--font-pixel);
+  font-weight: 400;
+}
+
+.full-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.full-bg.dim {
+  opacity: 0.45;
+}
+
+/* ===== 共通ボタン・箱 ===== */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 5px solid var(--navy);
+  border-radius: 999px;
+  background: var(--pink);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  box-shadow: 0 8px 0 var(--navy);
+  transition: transform 0.08s, box-shadow 0.08s, filter 0.1s;
+}
+.pill:hover:not(:disabled) { filter: brightness(1.08); }
+.pill:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 3px 0 var(--navy); }
+.pill:disabled { filter: grayscale(1); opacity: 0.45; }
+.pill.yellow { background: var(--yellow); color: var(--navy); }
+.pill.white { background: #fff; color: var(--navy); }
+.pill.sm { border-width: 4px; box-shadow: 0 5px 0 var(--navy); font-size: 18px; }
+.pill.sm:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 var(--navy); }
+
+.card {
+  background: #fff;
+  border: 5px solid var(--navy);
+  border-radius: 30px;
+  box-shadow: 14px 16px 0 var(--navy);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 5px solid var(--navy);
+  border-radius: 22px;
+  box-shadow: 0 8px 0 var(--navy);
+  text-align: center;
+  font-weight: 900;
+}
+
+.glass {
+  background: rgba(16, 22, 44, 0.82);
+  border: 1.5px solid rgba(216, 178, 90, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.gbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-real);
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: #1a1408;
+  background: linear-gradient(180deg, var(--gold2), var(--gold));
+  border: 1.5px solid #fff3c8;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: filter 0.1s, transform 0.08s;
+}
+.gbtn:hover:not(:disabled) { filter: brightness(1.1); }
+.gbtn:active:not(:disabled) { transform: translateY(2px); }
+.gbtn:disabled { filter: grayscale(0.8); opacity: 0.5; }
+.gbtn.ghost { background: rgba(255, 255, 255, 0.06); color: #eef0f7; border-color: rgba(216, 178, 90, 0.6); }
+
+/* ランク（G〜S） */
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border: 2px solid var(--navy);
+  border-radius: 7px;
+  color: #fff;
+  font-family: var(--font-pop);
+  font-weight: 900;
+}
+.rank.rk0, .rank.rk1 { background: #9aa0b4; }
+.rank.rk2, .rank.rk3 { background: #3fb37a; }
+.rank.rk4, .rank.rk5 { background: var(--blue); }
+.rank.rk6 { background: #f08a24; }
+.rank.rk7 { background: var(--pink); }
+
+/* 能力値のバー */
+.bar {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--navy);
+  border-radius: 7px;
+  background: #fff;
+}
+.bar > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, var(--pink2), var(--pink));
+  transition: width 0.3s;
+}
+.bar > i.preview {
+  background: linear-gradient(90deg, #ffe48a, var(--yellow));
+}
+
+/* 技の種類タグ */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tag.t-attack { background: var(--pink); }
+.tag.t-heal { background: #3fb37a; }
+.tag.t-buff { background: #f08a24; }
+.tag.t-debuff { background: #7a4fd0; }
+.tag.t-special { background: #14857f; }
+.tag.t-exclusive { background: var(--navy); }
+
+/* 教授の写真（向きの反転） */
+.flip {
+  transform: scaleX(-1);
+}
