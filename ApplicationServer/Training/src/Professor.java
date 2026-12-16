@@ -46,6 +46,16 @@ public class Professor {
     }
 
     /*
+    ダメージを受ける処理
+    */
+    public void takeDamage(int damage) {
+        this.hp -= damage;
+        if (this.hp < 0) {
+            this.hp = 0;
+        }
+    }
+
+    /*
     ユーザが入力した名前をセットする．．
     */
     public void setName (String name) {
