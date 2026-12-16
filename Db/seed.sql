@@ -27,7 +27,6 @@ INSERT INTO events (name) VALUES
 INSERT INTO event_choices (event_id, button_label, gained_points, comment, up_hp, up_attack, up_defense, up_speed, up_accuracy, up_critical_rate) VALUES
 (1, 'カレーを食べる', 10, '体力がみなぎった！', 10, 0, 5, 0, 0, 0),
 (1, 'ランニングマシンで軽く体を動かした', 5, '午後の講義に集中できた。', 0, 0, 0, 5, 5, 0),
-(2, '情報通信について力説した', 10, '講義に出ていた学生が自分の研究室に興味を持ってくれた', 0, 5, 0, 0, 5, 0),
 (2, '学生の発表の矛盾を指摘した', 5, '学生の研究がさらに良くなった！。', 0, 0, 0, 5, 0, 5);
 
 -- 5. 大イベント（7週目・14週目）のクイズ
