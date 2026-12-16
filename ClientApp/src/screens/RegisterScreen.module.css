@@ -1,0 +1,239 @@
+.screen {
+  background: var(--sky) radial-gradient(circle, #a6daf4 3px, transparent 3.6px) 6px 6px / 40px 40px;
+}
+
+.sparkle {
+  position: absolute;
+  left: 902px;
+  top: 338px;
+  width: 60px;
+  height: 60px;
+}
+
+.gem {
+  position: absolute;
+  left: 952px;
+  top: 172px;
+  width: 22px;
+  height: 22px;
+  background: var(--yellow);
+  border: 3px solid var(--navy);
+  border-radius: 4px;
+  transform: rotate(15deg);
+}
+
+.dot {
+  position: absolute;
+  left: 876px;
+  top: 554px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+}
+
+.logo {
+  position: absolute;
+  left: 92px;
+  top: 50px;
+  width: 560px;
+  height: 283.6px;
+  filter: drop-shadow(0 4px 0 rgba(31, 42, 116, 0.15));
+}
+
+.miyoshi,
+.yamazaki {
+  position: absolute;
+  top: 280px;
+  height: 440px;
+}
+
+.miyoshi {
+  left: 90px;
+  width: 253.8px;
+}
+
+.yamazaki {
+  left: 407px;
+  width: 267.3px;
+}
+
+.card {
+  position: absolute;
+  left: 772px;
+  top: 22px;
+  width: 432px;
+  height: 572.2px;
+}
+
+.title,
+.lead,
+.labelId,
+.labelPassword,
+.labelConfirm,
+.ruleId,
+.rulePassword,
+.ruleConfirm,
+.error {
+  position: absolute;
+  left: 40px;
+  width: 342px;
+}
+
+.title {
+  top: 28px;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.lead {
+  top: 81px;
+  height: 21px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 21px;
+}
+
+.labelId,
+.labelPassword,
+.labelConfirm {
+  height: 21px;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 21px;
+}
+
+.labelId {
+  top: 112px;
+}
+
+.labelPassword {
+  top: 237.5px;
+}
+
+.labelConfirm {
+  top: 344.2px;
+}
+
+.inputId,
+.inputPassword,
+.inputConfirm {
+  position: absolute;
+  left: 40px;
+  width: 342px;
+  height: 46px;
+  padding: 0 16px;
+  border: 3px solid var(--navy);
+  border-radius: 14px;
+  background: #eef8fe;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.inputId::placeholder,
+.inputPassword::placeholder,
+.inputConfirm::placeholder {
+  color: #8a93b8;
+  font-weight: 600;
+}
+
+.inputId:focus,
+.inputPassword:focus,
+.inputConfirm:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.53);
+}
+
+.inputId.bad,
+.inputPassword.bad,
+.inputConfirm.bad {
+  border-color: var(--pink);
+  background: #fff0f4;
+}
+
+.inputId.good,
+.inputPassword.good,
+.inputConfirm.good {
+  border-color: #2fa86a;
+}
+
+.inputId {
+  top: 139px;
+}
+
+.inputPassword {
+  top: 264.5px;
+}
+
+.inputConfirm {
+  top: 371.2px;
+}
+
+.ruleId,
+.rulePassword,
+.ruleConfirm {
+  color: #5a628f;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ruleId {
+  top: 190px;
+  height: 37.5px;
+}
+
+.rulePassword {
+  top: 315.5px;
+  height: 18.8px;
+  white-space: nowrap;
+}
+
+.ruleConfirm {
+  top: 420px;
+  height: 18.8px;
+}
+
+.ok {
+  color: #2fa86a;
+}
+
+.ng {
+  color: var(--pink);
+}
+
+.error {
+  top: 420px;
+  height: 20px;
+  color: var(--pink);
+  font-size: 14px;
+  text-align: right;
+}
+
+.registerButton {
+  position: absolute;
+  left: 40px;
+  top: 444.2px;
+  width: 342px;
+  height: 54px;
+  font-size: 21px;
+}
+
+.backLink {
+  position: absolute;
+  left: 129.2px;
+  top: 510.2px;
+  width: 163.7px;
+  height: 24px;
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: underline;
+  white-space: nowrap;
+}

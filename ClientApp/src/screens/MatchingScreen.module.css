@@ -1,0 +1,103 @@
+.head {
+  position: absolute;
+  left: 0;
+  top: 25.3px;
+  width: 1280px;
+  text-align: center;
+}
+
+.head b {
+  display: block;
+  color: var(--gold2);
+  font-size: 40px;
+  letter-spacing: 0.3em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.head small {
+  display: block;
+  margin-top: 2px;
+  color: #aeb4c8;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.4em;
+}
+
+.head::after {
+  content: "";
+  display: block;
+  width: 320px;
+  height: 2px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.box {
+  position: absolute;
+  left: 285.5px;
+  top: 145.8px;
+  width: 689.1px;
+  height: 408.3px;
+}
+
+.spinner {
+  position: absolute;
+  left: 301.4px;
+  top: 66.6px;
+  width: 83.2px;
+  height: 82.2px;
+  border: 5px solid rgba(216, 178, 90, 0.25);
+  border-top-color: var(--gold2);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner.stopped {
+  border-color: var(--gold2);
+  animation: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.message {
+  position: absolute;
+  left: 0;
+  top: 156px;
+  width: 100%;
+  color: var(--gold2);
+  font-size: 30px;
+  line-height: 42.8px;
+  text-align: center;
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: 251.3px;
+  width: 100%;
+  color: #c9cde0;
+  font-family: sans-serif;
+  font-size: 16px;
+  text-align: center;
+}
+
+.elapsed {
+  position: absolute;
+  left: 0;
+  top: 286.3px;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  text-align: center;
+}
+
+.cancelButton {
+  position: absolute;
+  left: 538.6px;
+  top: 610.5px;
+  width: 182.6px;
+  height: 50.6px;
+  font-size: 18px;
+}

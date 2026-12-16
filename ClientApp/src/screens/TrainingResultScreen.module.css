@@ -1,0 +1,183 @@
+.screen {
+  background: repeating-conic-gradient(from 0deg at 50% 40%, #c3e8fc 0deg 8deg, #d9f2fe 8deg 16deg);
+}
+
+.banner {
+  position: absolute;
+  left: 40px;
+  top: 26px;
+  width: 1200px;
+  height: 82px;
+  font-size: 30px;
+}
+
+.portraitBox {
+  position: absolute;
+  left: 40px;
+  top: 132px;
+  width: 310px;
+  height: 310px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #e3f4fd 100%);
+  border: 5px solid var(--navy);
+  border-radius: 26px;
+  box-shadow: 0 7px 0 var(--navy);
+}
+
+.portrait {
+  position: absolute;
+  left: 11.5px;
+  top: -2.9px;
+  width: 268.1px;
+  height: 265.9px;
+}
+
+.nameTag {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 3px 20px;
+  background: var(--navy);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.overall {
+  position: absolute;
+  left: 40px;
+  top: 462px;
+  width: 310px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.overallRank {
+  width: 54px;
+  height: 54px;
+  font-size: 34px;
+  border-width: 4px;
+  border-radius: 14px;
+}
+
+.statusGrid {
+  position: absolute;
+  left: 420px;
+  top: 132px;
+  display: grid;
+  grid-template-columns: repeat(2, 402px);
+  grid-auto-rows: 75px;
+  gap: 12px 16px;
+}
+
+.statusBox {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 14px;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 16px;
+}
+
+.statusName {
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.statusValue {
+  font-size: 24px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusRank {
+  width: 30px;
+  height: 30px;
+  font-size: 19px;
+  border-width: 3px;
+  border-radius: 9px;
+}
+
+.statusBar {
+  grid-column: 1 / 4;
+  height: 12px;
+  border-width: 3px;
+}
+
+.skillsBox {
+  position: absolute;
+  left: 420px;
+  top: 392px;
+  width: 400px;
+  height: 147.6px;
+  padding: 10px 16px;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 16px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.skillsTitle {
+  display: block;
+  font-weight: 900;
+}
+
+.skillRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 31px;
+}
+
+.skillTag {
+  width: 50px;
+  height: 27px;
+}
+
+.nameLabel {
+  position: absolute;
+  left: 840px;
+  top: 392px;
+  width: 400px;
+  height: 24px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.nameInput {
+  position: absolute;
+  left: 840px;
+  top: 426px;
+  width: 400px;
+  height: 52px;
+  padding: 0 16px;
+  border: 4px solid var(--navy);
+  border-radius: 14px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.nameInput:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.53);
+}
+
+.saveButton {
+  position: absolute;
+  left: 840px;
+  top: 488px;
+  width: 400px;
+  height: 62px;
+  font-size: 22px;
+}

@@ -1,0 +1,68 @@
+.banner {
+  position: absolute;
+  left: 40px;
+  top: 26px;
+  width: 1200px;
+  height: 80px;
+  padding: 0 26px;
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.option {
+  position: absolute;
+  left: 280px;
+  width: 720px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 5px solid var(--navy);
+  border-radius: 20px;
+  box-shadow: 0 8px 0 var(--navy);
+  font-size: 28px;
+  font-weight: 900;
+  transition: transform 0.08s;
+}
+
+.option:hover:not(:disabled) {
+  background: #fff3c4;
+  transform: translateY(-3px);
+}
+
+.option.correct {
+  background: #bff0d2;
+}
+
+.option.wrong {
+  background: #ffd0dc;
+}
+
+.stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  color: #fff;
+  font-size: 120px;
+  font-weight: 900;
+  pointer-events: none;
+  animation: stamp 0.35s ease-out;
+  text-shadow: 4px 0 0 var(--navy), -4px 0 0 var(--navy), 0 4px 0 var(--navy), 0 -4px 0 var(--navy), 6px 9px 0 var(--navy);
+}
+
+.stampCorrect {
+  color: var(--pink2);
+}
+
+.stampWrong {
+  color: #8a93b8;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-8deg) scale(2.2);
+  }
+}

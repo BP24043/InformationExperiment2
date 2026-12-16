@@ -1,0 +1,114 @@
+.head {
+  position: absolute;
+  left: 0;
+  top: 26px;
+  width: 1280px;
+  text-align: center;
+}
+
+.head b {
+  display: block;
+  color: var(--gold2);
+  font-size: 40px;
+  letter-spacing: 0.3em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.head small {
+  display: block;
+  margin-top: 2px;
+  color: #aeb4c8;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.4em;
+}
+
+.head::after {
+  content: "";
+  display: block;
+  width: 320px;
+  height: 2px;
+  margin: 10px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.backButton {
+  position: absolute;
+  left: 1108.4px;
+  top: 40px;
+  width: 111.6px;
+  height: 44px;
+  font-size: 16px;
+}
+
+.tabs {
+  position: absolute;
+  left: 0;
+  top: 124px;
+  width: 1280px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tab {
+  height: 44px;
+  padding: 0 26px;
+  border: 1.5px solid rgba(216, 178, 90, 0.6);
+  border-radius: 999px;
+  color: #eef0f7;
+  font-family: var(--font-real);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+
+.tab.active {
+  background: linear-gradient(180deg, var(--gold2), var(--gold));
+  color: #1a1408;
+}
+
+.table {
+  position: absolute;
+  left: 120px;
+  top: 182px;
+  width: 1040px;
+  height: 442px;
+  padding: 6px 0;
+  overflow-y: auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 70px 1fr 100px 100px 140px 100px 110px;
+  align-items: center;
+  height: 56px;
+  padding: 0 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-pop);
+  font-size: 18px;
+}
+
+.row.header {
+  height: 40px;
+  border-bottom: 1px solid rgba(216, 178, 90, 0.5);
+  color: #aeb4c8;
+  font-family: sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.row.me {
+  background: rgba(216, 178, 90, 0.15);
+  border-radius: 10px;
+}
+
+.no {
+  color: var(--gold2);
+  font-family: var(--font-real);
+  font-size: 24px;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

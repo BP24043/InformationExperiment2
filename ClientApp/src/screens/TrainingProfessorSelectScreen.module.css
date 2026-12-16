@@ -1,0 +1,331 @@
+.screen {
+  background: var(--sky) radial-gradient(circle, #a6daf4 3px, transparent 3.6px) 6px 6px / 40px 40px;
+}
+
+/* 左側：教授の一覧 */
+.listTitle {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 210px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  border-radius: 16px;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.profTab {
+  position: absolute;
+  left: 20px;
+  width: 210px;
+  height: 100px;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--navy);
+  text-align: left;
+  transition: transform 0.08s;
+}
+
+.profTab:hover {
+  transform: translateY(-2px);
+}
+
+.profTab.selected {
+  background: var(--yellow);
+}
+
+.face {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  width: 56px;
+  height: 76px;
+  overflow: hidden;
+  background: #e3f4fd;
+  border-radius: 10px;
+}
+
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tabText {
+  position: absolute;
+  left: 78px;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tabText b {
+  font-size: 22px;
+  font-weight: 900;
+  line-height: 1.45;
+}
+
+.tabText small {
+  font-size: 13px;
+}
+
+.backButton {
+  position: absolute;
+  left: 20px;
+  top: 650px;
+  width: 210px;
+  height: 50px;
+}
+
+/* 右側：教授の詳細ウィンドウ */
+.window {
+  position: absolute;
+  left: 248px;
+  top: 20px;
+  width: 1012px;
+  height: 676px;
+  overflow: hidden;
+  box-shadow: 12px 12px 0 var(--navy);
+}
+
+.figure {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 666px;
+  background: linear-gradient(180deg, #e3f4fd, #bfe7fb);
+  border-right: 5px solid var(--navy);
+}
+
+.typeBadge {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  height: 38px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  background: var(--pink);
+  border: 3px solid var(--navy);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 18px;
+  z-index: 1;
+}
+
+.portrait {
+  position: absolute;
+}
+
+.portraitImage {
+  position: absolute;
+  inset: 0;
+}
+
+.quote {
+  position: absolute;
+  left: 16px;
+  top: 608px;
+  width: 263px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 3px solid var(--navy);
+  border-radius: 14px;
+  font-size: 16px;
+}
+
+.name {
+  position: absolute;
+  left: 326px;
+  top: 18px;
+  width: 650px;
+  height: 64px;
+  display: flex;
+  align-items: baseline;
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 64px;
+}
+
+.title {
+  margin-left: 14px;
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.75;
+  letter-spacing: 0;
+}
+
+.description {
+  position: absolute;
+  left: 326px;
+  top: 84px;
+  width: 650px;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+.profile {
+  position: absolute;
+  left: 326px;
+  top: 111px;
+  width: 650px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 21.8px;
+  opacity: 0.8;
+}
+
+.chips {
+  position: absolute;
+  left: 326px;
+  top: 140.8px;
+  display: flex;
+  gap: 10px;
+}
+
+.chip {
+  height: 31px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  border: 3px solid var(--navy);
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+.good {
+  background: #d9f6e5;
+}
+
+.weak {
+  background: #ffe0e8;
+}
+
+.section {
+  position: absolute;
+  left: 326px;
+  width: 650px;
+  height: 24px;
+  padding-left: 10px;
+  border-left: 6px solid var(--pink);
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+.section small {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.statusSection {
+  top: 183.8px;
+}
+
+.statusGrid {
+  position: absolute;
+  left: 326px;
+  top: 213.8px;
+  display: grid;
+  grid-template-columns: repeat(3, 208.7px);
+  gap: 8px 12px;
+}
+
+.statusBox {
+  height: 60px;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 3px;
+  padding: 4px 10px 6px;
+  border: 3px solid var(--navy);
+  border-radius: 12px;
+}
+
+.statusName {
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.statusValue {
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusRank {
+  width: 24px;
+  height: 24px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+.statusBar {
+  grid-column: 1 / 4;
+  height: 14px;
+}
+
+.skillSection {
+  top: 353.8px;
+}
+
+.exclusive {
+  position: absolute;
+  left: 326px;
+  top: 383.8px;
+  width: 650px;
+  height: 77px;
+  padding: 8px 14px;
+  background: #fff8dc;
+  border: 3px solid var(--navy);
+  border-radius: 14px;
+}
+
+.skillTag {
+  height: 27px;
+  padding: 0 10px;
+  vertical-align: middle;
+}
+
+.skillName {
+  margin: 0 10px;
+  font-size: 21px;
+  font-weight: 900;
+  vertical-align: middle;
+}
+
+.skillSpec {
+  font-size: 14px;
+  opacity: 0.75;
+  vertical-align: middle;
+}
+
+.skillText {
+  margin-top: 2px;
+  font-size: 14.5px;
+}
+
+.goButton {
+  position: absolute;
+  left: 326px;
+  top: 586px;
+  width: 650px;
+  height: 62px;
+  font-size: 24px;
+}

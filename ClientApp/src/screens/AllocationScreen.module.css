@@ -1,0 +1,251 @@
+.screen {
+  background: var(--sky) radial-gradient(circle, #a6daf4 3px, transparent 3.6px) 6px 6px / 40px 40px;
+}
+
+.weekBox {
+  position: absolute;
+  left: 14px;
+  top: 18px;
+  width: 290px;
+  height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  border-radius: 22px;
+  box-shadow: 0 6px 0 #0c1446;
+  color: #fff;
+}
+
+.weekBox b {
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+
+.weekBox small {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.bubble {
+  position: absolute;
+  left: 14px;
+  top: 156px;
+  width: 880px;
+  height: 118px;
+  padding: 14px 28px;
+  background: #fff;
+  border: 5px solid var(--navy);
+  border-radius: 26px;
+  box-shadow: 0 7px 0 var(--navy);
+  font-size: 22px;
+  line-height: 1.6;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  right: -22px;
+  top: 28px;
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-top: 5px solid var(--navy);
+  border-right: 5px solid var(--navy);
+  transform: scaleY(0.6) rotate(45deg);
+}
+
+.who {
+  position: absolute;
+  left: 24px;
+  top: -20px;
+  padding: 1px 16px;
+  background: var(--pink);
+  border: 4px solid var(--navy);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.headline {
+  display: block;
+  margin-top: 4px;
+  font-weight: 900;
+}
+
+.pointBox {
+  position: absolute;
+  left: 24px;
+  top: 300px;
+  width: 380px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 5px solid var(--navy);
+  border-radius: 999px;
+  box-shadow: 0 7px 0 var(--navy);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.pointBox b {
+  margin: 0 6px;
+  color: var(--pink);
+  font-size: 34px;
+}
+
+.execButton {
+  position: absolute;
+  left: 660px;
+  top: 300px;
+  width: 236px;
+  height: 70px;
+  border-radius: 20px;
+  font-size: 26px;
+}
+
+.note {
+  position: absolute;
+  left: 28px;
+  top: 392px;
+  width: 880px;
+  font-size: 15px;
+  line-height: 21px;
+  opacity: 0.85;
+}
+
+.portraitBox {
+  position: absolute;
+  left: 930px;
+  top: 18px;
+  width: 336px;
+  height: 416px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff 0%, #e3f4fd 100%);
+  border: 5px solid var(--navy);
+  border-radius: 26px;
+  box-shadow: 0 7px 0 var(--navy);
+}
+
+.portrait {
+  position: absolute;
+  left: 15px;
+  top: -9.7px;
+  width: 290px;
+  height: 386.7px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.nameTag {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 3px 20px;
+  background: var(--navy);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.statusGrid {
+  position: absolute;
+  left: 14px;
+  top: 452px;
+  display: grid;
+  grid-template-columns: repeat(3, 409.3px);
+  grid-auto-rows: 116px;
+  gap: 14px 12px;
+}
+
+.statusBox {
+  display: grid;
+  grid-template-columns: 1fr 46px;
+  column-gap: 10px;
+  padding: 8px 8px 8px 16px;
+  background: #fff;
+  border: 4px solid var(--navy);
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--navy);
+  cursor: pointer;
+}
+
+.statusBox.raised {
+  background: #fff6d1;
+}
+
+.statusTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.statusTop small {
+  margin-left: 8px;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.statusRank {
+  width: 30px;
+  height: 30px;
+  font-size: 19px;
+  border-width: 3px;
+  border-radius: 9px;
+}
+
+.statusValue {
+  font-size: 26px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.statusValue em {
+  margin-left: 6px;
+  color: var(--pink);
+  font-size: 18px;
+  font-style: normal;
+}
+
+.statusBar {
+  height: 12px;
+  border-width: 3px;
+}
+
+.controls {
+  grid-row: 1 / 4;
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.controls button {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 17px;
+}
+
+.controls button:disabled {
+  opacity: 0.25;
+}
+
+.controls button:not(:disabled):hover {
+  background: var(--pink);
+}

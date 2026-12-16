@@ -1,0 +1,187 @@
+.screen {
+  background: var(--sky) radial-gradient(circle, #a6daf4 3px, transparent 3.6px) 6px 6px / 40px 40px;
+}
+
+.sparkle {
+  position: absolute;
+  left: 902px;
+  top: 338px;
+  width: 60px;
+  height: 60px;
+}
+
+.gem {
+  position: absolute;
+  left: 952px;
+  top: 172px;
+  width: 22px;
+  height: 22px;
+  background: var(--yellow);
+  border: 3px solid var(--navy);
+  border-radius: 4px;
+  transform: rotate(15deg);
+}
+
+.dot {
+  position: absolute;
+  left: 876px;
+  top: 554px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+}
+
+.logo {
+  position: absolute;
+  left: 62px;
+  top: 50px;
+  width: 560px;
+  height: 283.6px;
+  filter: drop-shadow(0 4px 0 rgba(31, 42, 116, 0.15));
+}
+
+.miyoshi,
+.yamazaki {
+  position: absolute;
+  top: 280px;
+  height: 440px;
+}
+
+.miyoshi {
+  left: 60px;
+  width: 253.8px;
+}
+
+.yamazaki {
+  left: 390px;
+  width: 267.3px;
+}
+
+.card {
+  position: absolute;
+  left: 772px;
+  top: 85px;
+  width: 432px;
+  height: 484px;
+}
+
+.title,
+.lead,
+.labelId,
+.labelPassword,
+.divider,
+.error {
+  position: absolute;
+  left: 40px;
+  width: 342px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.title {
+  top: 28px;
+  height: 49px;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.lead {
+  top: 81px;
+  height: 21px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.labelId,
+.labelPassword {
+  height: 21px;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.labelId {
+  top: 112px;
+}
+
+.labelPassword {
+  top: 195px;
+}
+
+.inputId,
+.inputPassword {
+  position: absolute;
+  left: 40px;
+  width: 342px;
+  height: 46px;
+  padding: 0 16px;
+  border: 3px solid var(--navy);
+  border-radius: 14px;
+  background: #eef8fe;
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.inputId::placeholder,
+.inputPassword::placeholder {
+  color: #8a93b8;
+  font-weight: 600;
+}
+
+.inputId:focus,
+.inputPassword:focus {
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 210, 63, 0.53);
+}
+
+.inputId {
+  top: 139px;
+}
+
+.inputPassword {
+  top: 222px;
+}
+
+.error {
+  top: 268px;
+  height: 22px;
+  color: var(--pink);
+  font-size: 14px;
+}
+
+.loginButton,
+.registerButton {
+  position: absolute;
+  left: 40px;
+  width: 342px;
+  height: 54px;
+  font-size: 21px;
+}
+
+.loginButton {
+  top: 290px;
+}
+
+.divider {
+  top: 360px;
+  height: 20px;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: #c9cfe4;
+}
+
+.registerButton {
+  top: 392px;
+}
