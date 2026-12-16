@@ -14,7 +14,7 @@ public class Skill {
    /*
     効果を実行
    */
-  
+
     public void excuteEffect() {
         if (canUse()) {
             currentUses++;
