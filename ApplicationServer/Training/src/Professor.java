@@ -62,4 +62,40 @@ public class Professor {
         this.name = name;
     }
 
+    /*
+    ユーザが入力した名前をゲットする．
+    */
+    public String getName () {
+        return this.name;
+    }
+
+    /*
+    ユーザが選択したタイプをゲットする．
+    */
+    public String getType () {
+        return this.type;
+    }
+    
+    /*
+    ステータス値をゲットする．
+    */
+    public int getStatus (StatusType statusType) {
+        switch (statusType) {
+            case HP:
+                return this.hp;
+            case ATTACK:
+                return this.attack;
+            case DEFENSE:
+                return this.defense;
+            case SPEED:
+                return this.speed;
+            case CRITICAL_RATE:
+                return this.criticalRate;
+            case ACCURACY:
+                return this.accuracy;
+            default:
+                throw new IllegalArgumentException("Invalid status type: " + statusType);
+        }
+    }
+
 }
