@@ -47,9 +47,10 @@ const firstScreen = () => {
   return import.meta.env.DEV && Object.values(SCREEN).includes(name) ? name : SCREEN.LOGIN;
 };
 
-function ScreenManager({ onLogin }) {
+function ScreenManager({ gameClient, onLogin }) {
   const [currentScreen, setCurrentScreen] = useState(firstScreen);
   const [previousScreen, setPreviousScreen] = useState(SCREEN.MODE_SELECT);
+  const [loginError, setLoginError] = useState("");
   const [selectedTypeId, setSelectedTypeId] = useState("yamazaki");
   const [selectedSkillIds, setSelectedSkillIds] = useState(DUMMY_TRAINING.skillIds);
   const [week, setWeek] = useState(1);
@@ -104,12 +105,18 @@ function ScreenManager({ onLogin }) {
       case SCREEN.LOGIN:
         return (
           <LoginScreen
-            onLogin={(userId, password) => {
-              onLogin(userId, password);
-              moveToScreen(SCREEN.TITLE);
+            onLogin={async (userId, password) => {
+              setLoginError("");
+              const result = await onLogin(userId, password);
+
+              if (result?.ok) {
+                moveToScreen(SCREEN.TITLE);
+              } else {
+                setLoginError(result?.error || "ログインに失敗しました");
+              }
             }}
             onMoveToRegister={() => moveToScreen(SCREEN.REGISTER)}
-            errorMessage=""
+            errorMessage={loginError}
           />
         );
 

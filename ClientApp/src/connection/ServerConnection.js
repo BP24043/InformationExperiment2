@@ -1,0 +1,25 @@
+import {
+  DUMMY_TRAINED_PROFESSORS,
+  DUMMY_USER,
+} from "../data/dummyData.js";
+
+class ServerConnection {
+  async login(userId, password) {
+    const accounts = JSON.parse(localStorage.getItem("gameAccounts") || "[]");
+
+    if (accounts.length > 0) {
+      const account = accounts.find((item) => item.userId === userId);
+
+      if (!account || account.password !== password) {
+        throw new Error("ユーザーIDまたはパスワードが正しくありません");
+      }
+    }
+
+    return {
+      user: { ...DUMMY_USER, userId },
+      trainedProfessors: DUMMY_TRAINED_PROFESSORS,
+    };
+  }
+}
+
+export default ServerConnection;
