@@ -14,7 +14,8 @@ function App() {
     }
   };
 
-  return <ScreenManager onLogin={handleLogin} />;
+  return <ScreenManager gameClient={gameClient}
+                        onLogin={handleLogin} />;
 }
 
 export default App;
