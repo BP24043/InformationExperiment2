@@ -298,7 +298,12 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.BATTLE:
         return (
           <BattleScreen
-            onSelectSkill={() => moveToScreen(SCREEN.BATTLE_RESULT)}
+            onSelectSkill={async (skillId) => {
+              const result = await gameClient.selectBattleSkill(skillId);
+              if (result?.ok) {
+                moveToScreen(SCREEN.BATTLE_RESULT);
+              }
+            }}
             onSendReaction={(type) => console.log("リアクション:", type)}
           />
         );

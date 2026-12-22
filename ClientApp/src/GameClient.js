@@ -13,6 +13,7 @@ class GameClient {
     this.trainingStatus = null;
     this.selectedBattleProfessorId = null;
     this.isMatching = false;
+    this.selectedBattleSkillId = null;
     
   }
 
@@ -116,7 +117,8 @@ class GameClient {
 
   // 対戦中に使用するスキルを選択する処理
   async selectBattleSkill(skillId) {
-
+    this.selectedBattleSkillId = skillId;
+    return { ok: true, skillId };
   }
 
   // 対戦相手へリアクションを送信する処理
