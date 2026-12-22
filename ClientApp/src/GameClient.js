@@ -7,8 +7,16 @@ class GameClient {
     this.selectedTrainingSkillIds = [];
     this.selectedEventId = null;
     this.selectedEventChoiceIndex = null;
+    this.fixedEventStarted = false;
+    this.quizAnswerIndex = null;
     this.selectedTrainingProfessorTypeId = null;
     this.selectedTrainingSkillIds = [];
+    this.selectedEventId = null;
+    this.selectedEventChoiceIndex = null;
+    this.selectedTrainingProfessorTypeId = null;
+    this.selectedTrainingSkillIds = [];
+    this.quizAnswerIndex = null;
+    
   }
 
   // ユーザーIDとパスワードを使ってログインする処理
@@ -61,11 +69,15 @@ class GameClient {
 
   // 固定イベントを開始する処理
   async startFixedEvent() {
+    this.fixedEventStarted = true;
+    return { ok: true };
 
   }
 
   // クイズの選択肢に回答する処理
   async answerQuiz(choiceIndex) {
+    this.quizAnswerIndex = choiceIndex;
+    return { ok: true, choiceIndex };
 
   }
 

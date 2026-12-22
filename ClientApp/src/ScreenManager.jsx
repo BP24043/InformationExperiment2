@@ -197,7 +197,12 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
 
               moveToScreen(SCREEN.EVENT);
             }}
-            onStartFixedEvent={() => moveToScreen(SCREEN.QUIZ)}
+            onStartFixedEvent={async () => {
+              const result = await gameClient.startFixedEvent();
+              if (result?.ok) {
+                moveToScreen(SCREEN.QUIZ);
+              }
+            }}
             onQuitTraining={() => moveToScreen(SCREEN.MODE_SELECT)}
           />
         );
@@ -217,7 +222,16 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         );
 
       case SCREEN.QUIZ:
-        return <QuizScreen onAnswer={() => moveToScreen(SCREEN.ALLOCATION)} />;
+        return (
+          <QuizScreen
+            onAnswer={async (choiceIndex) => {
+              const result = await gameClient.answerQuiz(choiceIndex);
+              if (result?.ok) {
+                moveToScreen(SCREEN.ALLOCATION);
+              }
+            }}
+          />
+        );
 
       case SCREEN.ALLOCATION:
         return (
