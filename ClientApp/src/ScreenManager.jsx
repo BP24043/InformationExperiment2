@@ -304,7 +304,9 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
                 moveToScreen(SCREEN.BATTLE_RESULT);
               }
             }}
-            onSendReaction={(type) => console.log("リアクション:", type)}
+            onSendReaction={async (reactionType) => {
+              await gameClient.sendReaction(reactionType);
+            }}
           />
         );
 

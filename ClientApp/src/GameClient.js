@@ -14,6 +14,7 @@ class GameClient {
     this.selectedBattleProfessorId = null;
     this.isMatching = false;
     this.selectedBattleSkillId = null;
+    this.lastBattleReaction = null;
     
   }
 
@@ -123,7 +124,8 @@ class GameClient {
 
   // 対戦相手へリアクションを送信する処理
   async sendReaction(reactionType) {
-
+    this.lastBattleReaction = reactionType;
+    return { ok: true, reactionType };
   }
 
 
