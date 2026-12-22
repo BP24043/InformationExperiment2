@@ -4,6 +4,7 @@ class GameClient {
     this.user = null;
     this.trainedProfessors = [];
     this.selectedTrainingProfessorTypeId = null;
+    this.selectedTrainingSkillIds = [];
   }
 
   // ユーザーIDとパスワードを使ってログインする処理
@@ -38,6 +39,8 @@ class GameClient {
 
   // 育成で使用するスキルを決定する処理
   async decideTrainingSkills(skillIds) {
+    this.selectedTrainingSkillIds = skillIds;
+    return { ok: true, skillIds };
 
   }
 

@@ -170,7 +170,12 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         return (
           <SkillSelectScreen
             typeId={selectedTypeId}
-            onDecideSkills={(skillIds) => {
+            onDecideSkills={async (skillIds) => {
+              const result = await gameClient.decideTrainingSkills(skillIds);
+
+              if (!result?.ok) {
+                return;
+              }
               setSelectedSkillIds(skillIds);
               setWeek(1);
               moveToScreen(SCREEN.TRAINING);
