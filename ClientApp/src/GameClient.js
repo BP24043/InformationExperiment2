@@ -9,13 +9,7 @@ class GameClient {
     this.selectedEventChoiceIndex = null;
     this.fixedEventStarted = false;
     this.quizAnswerIndex = null;
-    this.selectedTrainingProfessorTypeId = null;
-    this.selectedTrainingSkillIds = [];
-    this.selectedEventId = null;
-    this.selectedEventChoiceIndex = null;
-    this.selectedTrainingProfessorTypeId = null;
-    this.selectedTrainingSkillIds = [];
-    this.quizAnswerIndex = null;
+    this.trainingAllocation = null;
     
   }
 
@@ -83,7 +77,8 @@ class GameClient {
 
   // 教授の能力値にポイントを割り振る処理
   async allocatePoints(allocation) {
-
+    this.trainingAllocation = allocation;
+    return { ok: true, allocation };
   }
 
   // 育成した教授に名前を付けて保存する処理

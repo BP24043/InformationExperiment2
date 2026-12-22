@@ -237,11 +237,18 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         return (
           <AllocationScreen
             training={training}
-            onAllocate={() => {
+            onAllocate={async (allocation) => {
+              const result = await gameClient.allocatePoints(allocation);
+
+              if (!result?.ok) {
+                return;
+              }
+
               if (week >= DUMMY_TRAINING.totalWeeks) {
                 moveToScreen(SCREEN.TRAINING_RESULT);
                 return;
               }
+
               setWeek(week + 1);
               moveToScreen(SCREEN.TRAINING);
             }}
