@@ -189,14 +189,32 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
           <TrainingScreen
             training={training}
             fixedEvent={fixedEventName ? { name: fixedEventName, points: 10 } : null}
-            onSelectEvent={() => moveToScreen(SCREEN.EVENT)}
+            onSelectEvent={async (eventId) => {
+              const result = await gameClient.selectEvent(eventId);
+              if (!result?.ok) {
+                return;
+              }
+
+              moveToScreen(SCREEN.EVENT);
+            }}
             onStartFixedEvent={() => moveToScreen(SCREEN.QUIZ)}
             onQuitTraining={() => moveToScreen(SCREEN.MODE_SELECT)}
           />
         );
 
       case SCREEN.EVENT:
-        return <EventScreen onSelectChoice={() => moveToScreen(SCREEN.ALLOCATION)} />;
+        return (
+          <EventScreen
+            onSelectChoice={async (choiceIndex) => {
+              const result = await gameClient.selectEventChoice(choiceIndex);
+              if (!result?.ok) {
+                return;
+              }
+
+              moveToScreen(SCREEN.ALLOCATION);
+            }}
+          />
+        );
 
       case SCREEN.QUIZ:
         return <QuizScreen onAnswer={() => moveToScreen(SCREEN.ALLOCATION)} />;

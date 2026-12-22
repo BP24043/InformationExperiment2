@@ -5,6 +5,10 @@ class GameClient {
     this.trainedProfessors = [];
     this.selectedTrainingProfessorTypeId = null;
     this.selectedTrainingSkillIds = [];
+    this.selectedEventId = null;
+    this.selectedEventChoiceIndex = null;
+    this.selectedTrainingProfessorTypeId = null;
+    this.selectedTrainingSkillIds = [];
   }
 
   // ユーザーIDとパスワードを使ってログインする処理
@@ -46,7 +50,13 @@ class GameClient {
 
   // 発生したイベントの選択肢を選ぶ処理
   async selectEvent(eventId) {
+    this.selectedEventId = eventId;
+    return { ok: true, eventId };
+  }
 
+  async selectEventChoice(choiceIndex) {
+    this.selectedEventChoiceIndex = choiceIndex;
+    return { ok: true, choiceIndex };
   }
 
   // 固定イベントを開始する処理
