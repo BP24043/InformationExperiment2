@@ -47,10 +47,11 @@ const firstScreen = () => {
   return import.meta.env.DEV && Object.values(SCREEN).includes(name) ? name : SCREEN.LOGIN;
 };
 
-function ScreenManager({ gameClient, onLogin }) {
+function ScreenManager({ gameClient, onLogin, onRegister }) {
   const [currentScreen, setCurrentScreen] = useState(firstScreen);
   const [previousScreen, setPreviousScreen] = useState(SCREEN.MODE_SELECT);
   const [loginError, setLoginError] = useState("");
+  const [registerError, setRegisterError] = useState("");
   const [selectedTypeId, setSelectedTypeId] = useState("yamazaki");
   const [selectedSkillIds, setSelectedSkillIds] = useState(DUMMY_TRAINING.skillIds);
   const [week, setWeek] = useState(1);
@@ -97,8 +98,18 @@ function ScreenManager({ gameClient, onLogin }) {
       case SCREEN.REGISTER:
         return (
           <RegisterScreen
-            onRegister={() => moveToScreen(SCREEN.TITLE)}
+            onRegister={async (userId, password) => {
+              setRegisterError("");
+              const result = await onRegister(userId, password);
+
+              if (result?.ok) {
+                moveToScreen(SCREEN.TITLE);
+              } else {
+                setRegisterError(result?.error || "アカウント作成に失敗しました");
+              }
+            }}
             onMoveToLogin={() => moveToScreen(SCREEN.LOGIN)}
+            errorMessage={registerError}
           />
         );
 

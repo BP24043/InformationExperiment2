@@ -4,6 +4,22 @@ import {
 } from "../data/dummyData.js";
 
 class ServerConnection {
+  async register(userId, password) {
+    const accounts = JSON.parse(localStorage.getItem("gameAccounts") || "[]");
+
+    if (accounts.some((account) => account.userId === userId)) {
+      throw new Error("このユーザーIDは既に使用されています");
+    }
+
+    accounts.push({ userId, password });
+    localStorage.setItem("gameAccounts", JSON.stringify(accounts));
+
+    return {
+      user: { ...DUMMY_USER, userId },
+      trainedProfessors: [],
+    };
+  }
+
   async login(userId, password) {
     const accounts = JSON.parse(localStorage.getItem("gameAccounts") || "[]");
 

@@ -23,7 +23,10 @@ class GameClient {
 
   // 入力されたユーザー情報を使ってアカウントを作成する処理
   async register(userId, password) {
-
+    const result = await this.connection.register(userId, password);
+    this.user = result.user;
+    this.trainedProfessors = result.trainedProfessors;
+    return { ok: true, ...result };
   }
 
   // 育成する教授の種類を選択する処理
