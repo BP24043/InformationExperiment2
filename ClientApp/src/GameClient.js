@@ -11,6 +11,8 @@ class GameClient {
     this.quizAnswerIndex = null;
     this.trainingAllocation = null;
     this.trainingStatus = null;
+    this.selectedBattleProfessorId = null;
+    this.isMatching = false;
     
   }
 
@@ -101,12 +103,15 @@ class GameClient {
 
   // 使用する教授を指定してランダムマッチを開始する処理
   async startRandomMatch(professorId) {
-
+    this.selectedBattleProfessorId = professorId;
+    this.isMatching = true;
+    return { ok: true, professorId };
   }
 
   // ランダムマッチをキャンセルする処理
   async cancelMatch() {
-
+    this.isMatching = false;
+    return { ok: true };
   }
 
   // 対戦中に使用するスキルを選択する処理

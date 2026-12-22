@@ -77,7 +77,10 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       return undefined;
     }
     const matchTimer = setTimeout(() => setIsMatched(true), 3000);
-    const battleTimer = setTimeout(() => setCurrentScreen(SCREEN.BATTLE), 4500);
+    const battleTimer = setTimeout(() => {
+      gameClient.isMatching = false;
+      setCurrentScreen(SCREEN.BATTLE);
+    }, 4500);
     return () => {
       clearTimeout(matchTimer);
       clearTimeout(battleTimer);
@@ -271,13 +274,26 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.BATTLE_PROFESSOR_SELECT:
         return (
           <BattleProfessorSelectScreen
-            onRequestRandomMatch={() => moveToScreen(SCREEN.MATCHING)}
+            onRequestRandomMatch={async (professorId) => {
+              const result = await gameClient.startRandomMatch(professorId);
+              if (result?.ok) {
+                moveToScreen(SCREEN.MATCHING);
+              }
+            }}
             onBack={() => moveToScreen(SCREEN.MODE_SELECT)}
           />
         );
 
       case SCREEN.MATCHING:
-        return <MatchingScreen isMatched={isMatched} onCancelMatch={() => moveToScreen(SCREEN.BATTLE_PROFESSOR_SELECT)} />;
+        return (
+          <MatchingScreen
+            isMatched={isMatched}
+            onCancelMatch={async () => {
+              await gameClient.cancelMatch();
+              moveToScreen(SCREEN.BATTLE_PROFESSOR_SELECT);
+            }}
+          />
+        );
 
       case SCREEN.BATTLE:
         return (
