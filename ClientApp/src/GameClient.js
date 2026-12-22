@@ -20,11 +20,17 @@ class GameClient {
 
   // ユーザーIDとパスワードを使ってログインする処理
   async login(userId, password) {
-    const result = await this.connection.login(userId, password);
+    const result = await this.connection.send("LOGIN", {
+      userId,
+      password,
+    });
 
     this.user = result.user;
     this.trainedProfessors = result.trainedProfessors;
-    return { ok: true, ...result };
+    return {
+      ok: true,
+      ...result,
+    };
   }
 
   // ログイン中のユーザー情報を削除してログアウトする処理
@@ -36,10 +42,17 @@ class GameClient {
 
   // 入力されたユーザー情報を使ってアカウントを作成する処理
   async register(userId, password) {
-    const result = await this.connection.register(userId, password);
+    const result = await this.connection.send("REGISTER", {
+      userId,
+      password,
+    });
+
     this.user = result.user;
     this.trainedProfessors = result.trainedProfessors;
-    return { ok: true, ...result };
+    return {
+      ok: true,
+      ...result,
+    };
   }
 
   // 育成する教授の種類を選択する処理
