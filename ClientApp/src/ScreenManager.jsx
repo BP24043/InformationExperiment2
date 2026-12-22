@@ -153,7 +153,12 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         return (
           <TrainingProfessorSelectScreen
             initialTypeId={selectedTypeId}
-            onSelectProfessor={(typeId) => {
+            onSelectProfessor={async (typeId) => {
+              const result = await gameClient.selectTrainingProfessor(typeId);
+              if (!result?.ok) {
+                return;
+              }
+
               setSelectedTypeId(typeId);
               moveToScreen(SCREEN.SKILL_SELECT);
             }}

@@ -3,6 +3,7 @@ class GameClient {
     this.connection = connection;
     this.user = null;
     this.trainedProfessors = [];
+    this.selectedTrainingProfessorTypeId = null;
   }
 
   // ユーザーIDとパスワードを使ってログインする処理
@@ -31,7 +32,8 @@ class GameClient {
 
   // 育成する教授の種類を選択する処理
   async selectTrainingProfessor(professorTypeId) {
-
+    this.selectedTrainingProfessorTypeId = professorTypeId;
+    return { ok: true, professorTypeId };
   }
 
   // 育成で使用するスキルを決定する処理
