@@ -10,6 +10,7 @@ class GameClient {
     this.fixedEventStarted = false;
     this.quizAnswerIndex = null;
     this.trainingAllocation = null;
+    this.trainingStatus = null;
     
   }
 
@@ -82,8 +83,20 @@ class GameClient {
   }
 
   // 育成した教授に名前を付けて保存する処理
-  async saveProfessor(professorName) {
+  async saveProfessor(professorName, status = this.trainingStatus) {
+    this.trainingStatus = status;
 
+    const professor = {
+      professorId: this.trainedProfessors.length + 1,
+      typeId: this.selectedTrainingProfessorTypeId,
+      name: professorName,
+      status: this.trainingStatus,
+      skillIds: this.selectedTrainingSkillIds,
+      record: { wins: 0, losses: 0, draws: 0 },
+    };
+
+    this.trainedProfessors.push(professor);
+    return { ok: true, professor };
   }
 
   // 使用する教授を指定してランダムマッチを開始する処理

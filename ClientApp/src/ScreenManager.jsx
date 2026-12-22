@@ -256,7 +256,17 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         );
 
       case SCREEN.TRAINING_RESULT:
-        return <TrainingResultScreen onSaveProfessor={() => moveToScreen(SCREEN.MODE_SELECT)} />;
+        return (
+          <TrainingResultScreen
+            result={training}
+            onSaveProfessor={async (professorName) => {
+              const result = await gameClient.saveProfessor(professorName, training.status);
+              if (result?.ok) {
+                moveToScreen(SCREEN.MODE_SELECT);
+              }
+            }}
+          />
+        );
 
       case SCREEN.BATTLE_PROFESSOR_SELECT:
         return (
