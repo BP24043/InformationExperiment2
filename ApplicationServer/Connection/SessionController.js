@@ -1,5 +1,5 @@
-import { MessageType as T } from "../../SharedMessage/MessageType";
-import { TrainingManager } from "../training/src/TrainingManager.js";
+import { MessageType as T } from "../../SharedMessage/MessageType.js";
+import { TrainingManager } from "../Training/src/TrainingManager.js";
 
 //接続1つにつき1つ作る。
 /*

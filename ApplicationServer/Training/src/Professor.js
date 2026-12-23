@@ -1,4 +1,4 @@
-class Professor {
+export class Professor {
     constructor() {
         this.type = "";
         this.name = "";

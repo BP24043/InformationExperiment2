@@ -1,4 +1,4 @@
-const StatusType = Object.freeze({
+export const StatusType = Object.freeze({
     HP: "HP",
     ATTACK: "ATTACK",
     DEFENSE: "DEFENSE",
