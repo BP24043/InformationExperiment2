@@ -55,6 +55,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   const [selectedTypeId, setSelectedTypeId] = useState("yamazaki");
   const [selectedSkillIds, setSelectedSkillIds] = useState(DUMMY_TRAINING.skillIds);
   const [week, setWeek] = useState(1);
+  const [trainingStatus, setTrainingStatus] = useState(() => PROFESSORS["yamazaki"].baseStatus);
   const [isMatched, setIsMatched] = useState(false);
   const [quiz, setQuiz] = useState(null);
   const [quizResult, setQuizResult] = useState(null);
@@ -92,7 +93,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   const training = {
     ...DUMMY_TRAINING,
     typeId: selectedTypeId,
-    status: PROFESSORS[selectedTypeId].baseStatus,
+    status: trainingStatus,
     skillIds: selectedSkillIds,
     week,
   };
@@ -204,6 +205,8 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
               }
               setSelectedSkillIds(skillIds);
               setWeek(1);
+              gameClient.startTraining(PROFESSORS[selectedTypeId].baseStatus);
+              setTrainingStatus(PROFESSORS[selectedTypeId].baseStatus);
               moveToScreen(SCREEN.TRAINING);
             }}
             onBack={() => moveToScreen(SCREEN.TRAINING_PROFESSOR_SELECT)}
@@ -267,8 +270,9 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
                 moveToScreen(SCREEN.ALLOCATION);
                 return;
               }
-              const result = await gameClient.allocatePoints(quizResult.autoAllocation);
+              const result = await gameClient.allocatePoints(quizResult.autoAllocation, training.status);
               if (result?.ok) {
+                setTrainingStatus(result.status);
                 moveToNextWeek();
               }
             }}
@@ -281,9 +285,10 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
             training={training}
             points={previousScreen === SCREEN.QUIZ ? quizResult?.awardedPoints : undefined}
             onAllocate={async (allocation) => {
-              const result = await gameClient.allocatePoints(allocation);
+              const result = await gameClient.allocatePoints(allocation, training.status);
 
               if (result?.ok) {
+                setTrainingStatus(result.status);
                 moveToNextWeek();
               }
             }}

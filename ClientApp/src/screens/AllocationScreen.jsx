@@ -3,7 +3,7 @@ import styles from "./AllocationScreen.module.css";
 import RankBadge from "../components/RankBadge.jsx";
 import { PROFESSORS } from "../data/professors.js";
 import { DUMMY_TRAINING } from "../data/dummyData.js";
-import { STATUS_DEFS, STATUS_KEYS, barWidth, formatStatus, isCapped, rankIndexOf, stepOf } from "../utils/status.js";
+import { STATUS_DEFS, STATUS_KEYS, barWidth, formatStatus, isCapped, raisedValue, rankIndexOf } from "../utils/status.js";
 
 const emptyAllocation = () => Object.fromEntries(STATUS_KEYS.map((key) => [key, 0]));
 
@@ -25,11 +25,7 @@ function AllocationScreen({
   const used = Object.values(allocation).reduce((sum, value) => sum + value, 0);
   const left = points - used;
 
-  const valueAfter = (key, add = allocation[key]) => {
-    const raised = training.status[key] + stepOf(key) * add;
-    const def = STATUS_DEFS.find((item) => item.key === key);
-    return def.cap ? Math.min(def.cap, raised) : raised;
-  };
+  const valueAfter = (key) => raisedValue(key, training.status[key], allocation[key]);
   const canRaise = (key) => !isAuto && left > 0 && !isCapped(key, valueAfter(key));
   const allCapped = STATUS_KEYS.every((key) => isCapped(key, valueAfter(key)));
 

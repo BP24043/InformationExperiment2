@@ -1,5 +1,5 @@
 import { DUMMY_QUIZ, DUMMY_QUIZ_RESULT } from "./data/dummyData.js";
-import { randomAllocation } from "./utils/status.js";
+import { applyAllocation, randomAllocation } from "./utils/status.js";
 
 class GameClient {
   constructor(connection) {
@@ -108,10 +108,17 @@ class GameClient {
     return { ok: true, result };
   }
 
+  // 育成を始めるときに能力値を初期値にする処理
+  startTraining(baseStatus) {
+    this.trainingStatus = baseStatus;
+  }
+
   // 教授の能力値にポイントを割り振る処理
-  async allocatePoints(allocation) {
+  // 仮：サーバとつなぐまではクライアントで計算する（サーバができたら、サーバが返した能力値に置き換える）
+  async allocatePoints(allocation, status = this.trainingStatus) {
     this.trainingAllocation = allocation;
-    return { ok: true, allocation };
+    this.trainingStatus = applyAllocation(status, allocation);
+    return { ok: true, allocation, status: this.trainingStatus };
   }
 
   // 育成した教授に名前を付けて保存する処理
