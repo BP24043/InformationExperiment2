@@ -374,7 +374,12 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
             result={battleProfessor && { ...DUMMY_BATTLE_RESULT, myProfessorName: battleProfessor.name, rate: user.rate }}
             user={user}
             typeId={battleProfessor?.typeId}
-            onBattleAgain={() => moveToScreen(SCREEN.MATCHING)}
+            onBattleAgain={async () => {
+              const result = await gameClient.startRandomMatch(gameClient.selectedBattleProfessorId);
+              if (result?.ok) {
+                moveToScreen(SCREEN.MATCHING);
+              }
+            }}
             onOpenRanking={() => moveToScreen(SCREEN.RANKING)}
             onReturnToTitle={() => moveToScreen(SCREEN.MODE_SELECT)}
           />
