@@ -14,8 +14,22 @@ function App() {
     }
   };
 
-  return <ScreenManager gameClient={gameClient}
-                        onLogin={handleLogin} />;
+  const handleRegister = async (userId, password) => {
+    try {
+      return await gameClient.register(userId, password);
+    } catch (error) {
+      console.error("アカウント作成失敗:", error);
+      return { ok: false, error: error.message };
+    }
+  };
+
+  return (
+    <ScreenManager
+      gameClient={gameClient}
+      onLogin={handleLogin}
+      onRegister={handleRegister}
+    />
+  );
 }
 
 export default App;

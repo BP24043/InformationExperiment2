@@ -47,10 +47,11 @@ const firstScreen = () => {
   return import.meta.env.DEV && Object.values(SCREEN).includes(name) ? name : SCREEN.LOGIN;
 };
 
-function ScreenManager({ gameClient, onLogin }) {
+function ScreenManager({ gameClient, onLogin, onRegister }) {
   const [currentScreen, setCurrentScreen] = useState(firstScreen);
   const [previousScreen, setPreviousScreen] = useState(SCREEN.MODE_SELECT);
   const [loginError, setLoginError] = useState("");
+  const [registerError, setRegisterError] = useState("");
   const [selectedTypeId, setSelectedTypeId] = useState("yamazaki");
   const [selectedSkillIds, setSelectedSkillIds] = useState(DUMMY_TRAINING.skillIds);
   const [week, setWeek] = useState(1);
@@ -76,7 +77,10 @@ function ScreenManager({ gameClient, onLogin }) {
       return undefined;
     }
     const matchTimer = setTimeout(() => setIsMatched(true), 3000);
-    const battleTimer = setTimeout(() => setCurrentScreen(SCREEN.BATTLE), 4500);
+    const battleTimer = setTimeout(() => {
+      gameClient.isMatching = false;
+      setCurrentScreen(SCREEN.BATTLE);
+    }, 4500);
     return () => {
       clearTimeout(matchTimer);
       clearTimeout(battleTimer);
@@ -97,8 +101,18 @@ function ScreenManager({ gameClient, onLogin }) {
       case SCREEN.REGISTER:
         return (
           <RegisterScreen
-            onRegister={() => moveToScreen(SCREEN.TITLE)}
+            onRegister={async (userId, password) => {
+              setRegisterError("");
+              const result = await onRegister(userId, password);
+
+              if (result?.ok) {
+                moveToScreen(SCREEN.TITLE);
+              } else {
+                setRegisterError(result?.error || "アカウント作成に失敗しました");
+              }
+            }}
             onMoveToLogin={() => moveToScreen(SCREEN.LOGIN)}
+            errorMessage={registerError}
           />
         );
 
@@ -142,7 +156,12 @@ function ScreenManager({ gameClient, onLogin }) {
         return (
           <TrainingProfessorSelectScreen
             initialTypeId={selectedTypeId}
-            onSelectProfessor={(typeId) => {
+            onSelectProfessor={async (typeId) => {
+              const result = await gameClient.selectTrainingProfessor(typeId);
+              if (!result?.ok) {
+                return;
+              }
+
               setSelectedTypeId(typeId);
               moveToScreen(SCREEN.SKILL_SELECT);
             }}
@@ -154,7 +173,12 @@ function ScreenManager({ gameClient, onLogin }) {
         return (
           <SkillSelectScreen
             typeId={selectedTypeId}
-            onDecideSkills={(skillIds) => {
+            onDecideSkills={async (skillIds) => {
+              const result = await gameClient.decideTrainingSkills(skillIds);
+
+              if (!result?.ok) {
+                return;
+              }
               setSelectedSkillIds(skillIds);
               setWeek(1);
               moveToScreen(SCREEN.TRAINING);
@@ -168,27 +192,66 @@ function ScreenManager({ gameClient, onLogin }) {
           <TrainingScreen
             training={training}
             fixedEvent={fixedEventName ? { name: fixedEventName, points: 10 } : null}
-            onSelectEvent={() => moveToScreen(SCREEN.EVENT)}
-            onStartFixedEvent={() => moveToScreen(SCREEN.QUIZ)}
+            onSelectEvent={async (eventId) => {
+              const result = await gameClient.selectEvent(eventId);
+              if (!result?.ok) {
+                return;
+              }
+
+              moveToScreen(SCREEN.EVENT);
+            }}
+            onStartFixedEvent={async () => {
+              const result = await gameClient.startFixedEvent();
+              if (result?.ok) {
+                moveToScreen(SCREEN.QUIZ);
+              }
+            }}
             onQuitTraining={() => moveToScreen(SCREEN.MODE_SELECT)}
           />
         );
 
       case SCREEN.EVENT:
-        return <EventScreen onSelectChoice={() => moveToScreen(SCREEN.ALLOCATION)} />;
+        return (
+          <EventScreen
+            onSelectChoice={async (choiceIndex) => {
+              const result = await gameClient.selectEventChoice(choiceIndex);
+              if (!result?.ok) {
+                return;
+              }
+
+              moveToScreen(SCREEN.ALLOCATION);
+            }}
+          />
+        );
 
       case SCREEN.QUIZ:
-        return <QuizScreen onAnswer={() => moveToScreen(SCREEN.ALLOCATION)} />;
+        return (
+          <QuizScreen
+            onAnswer={async (choiceIndex) => {
+              const result = await gameClient.answerQuiz(choiceIndex);
+              if (result?.ok) {
+                moveToScreen(SCREEN.ALLOCATION);
+              }
+            }}
+          />
+        );
 
       case SCREEN.ALLOCATION:
         return (
           <AllocationScreen
             training={training}
-            onAllocate={() => {
+            onAllocate={async (allocation) => {
+              const result = await gameClient.allocatePoints(allocation);
+
+              if (!result?.ok) {
+                return;
+              }
+
               if (week >= DUMMY_TRAINING.totalWeeks) {
                 moveToScreen(SCREEN.TRAINING_RESULT);
                 return;
               }
+
               setWeek(week + 1);
               moveToScreen(SCREEN.TRAINING);
             }}
@@ -196,24 +259,54 @@ function ScreenManager({ gameClient, onLogin }) {
         );
 
       case SCREEN.TRAINING_RESULT:
-        return <TrainingResultScreen onSaveProfessor={() => moveToScreen(SCREEN.MODE_SELECT)} />;
+        return (
+          <TrainingResultScreen
+            result={training}
+            onSaveProfessor={async (professorName) => {
+              const result = await gameClient.saveProfessor(professorName, training.status);
+              if (result?.ok) {
+                moveToScreen(SCREEN.MODE_SELECT);
+              }
+            }}
+          />
+        );
 
       case SCREEN.BATTLE_PROFESSOR_SELECT:
         return (
           <BattleProfessorSelectScreen
-            onRequestRandomMatch={() => moveToScreen(SCREEN.MATCHING)}
+            onRequestRandomMatch={async (professorId) => {
+              const result = await gameClient.startRandomMatch(professorId);
+              if (result?.ok) {
+                moveToScreen(SCREEN.MATCHING);
+              }
+            }}
             onBack={() => moveToScreen(SCREEN.MODE_SELECT)}
           />
         );
 
       case SCREEN.MATCHING:
-        return <MatchingScreen isMatched={isMatched} onCancelMatch={() => moveToScreen(SCREEN.BATTLE_PROFESSOR_SELECT)} />;
+        return (
+          <MatchingScreen
+            isMatched={isMatched}
+            onCancelMatch={async () => {
+              await gameClient.cancelMatch();
+              moveToScreen(SCREEN.BATTLE_PROFESSOR_SELECT);
+            }}
+          />
+        );
 
       case SCREEN.BATTLE:
         return (
           <BattleScreen
-            onSelectSkill={() => moveToScreen(SCREEN.BATTLE_RESULT)}
-            onSendReaction={(type) => console.log("リアクション:", type)}
+            onSelectSkill={async (skillId) => {
+              const result = await gameClient.selectBattleSkill(skillId);
+              if (result?.ok) {
+                moveToScreen(SCREEN.BATTLE_RESULT);
+              }
+            }}
+            onSendReaction={async (reactionType) => {
+              await gameClient.sendReaction(reactionType);
+            }}
           />
         );
 
