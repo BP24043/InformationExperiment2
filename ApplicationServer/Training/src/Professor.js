@@ -1,16 +1,18 @@
 export class Professor {
-    constructor() {
-        this.type = "";
-        this.name = "";
-        this.attack = 0;
-        this.defense = 0;
-        this.hp = 0;
-        this.speed = 0;
-        this.accuracy = 0;
-        this.criticalRate = 0;
-        this.rank = "";
-        this.setSkills = [];
-    }
+    // Professor.js のクラス内
+    constructor({ type, name, hp, attack, defense, speed, accuracy, criticalRate, rank, skills = [] }) {
+        this.type = type;
+        this.name = name;
+        this.maxHp = hp;
+        this.hp = hp; // 対戦開始時は満タン
+        this.attack = attack;
+        this.defense = defense;
+        this.speed = speed;
+        this.accuracy = accuracy;
+        this.criticalRate = criticalRate;
+        this.rank = rank;
+        this.skills = skills;
+}
 
     /*
      * ステータスに値を加算
@@ -71,10 +73,10 @@ export class Professor {
     }
 
     /*
-     * ユーザが選択したタイプをゲットする
+     * ユーザが選択したタイプをセットする
      */
-    getType() {
-        return this.type;
+    setType(type) {
+        this.type = type;
     }
 
     /*
