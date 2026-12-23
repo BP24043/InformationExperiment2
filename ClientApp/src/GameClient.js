@@ -85,9 +85,10 @@ class GameClient {
   // 仮：サーバとつなぐまではクライアントで計算する（サーバができたら、サーバが返した能力値に置き換える）
   async selectEventChoice(choiceIndex, status = this.trainingStatus) {
     this.selectedEventChoiceIndex = choiceIndex;
-    const choice = (this.currentEvent ?? DUMMY_EVENT_DETAILS[1]).choices[choiceIndex];
+    const event = this.currentEvent ?? DUMMY_EVENT_DETAILS[1];
+    const choice = event.choices[choiceIndex];
     this.trainingStatus = addStatus(status, choice.up);
-    return { ok: true, choiceIndex, choice, status: this.trainingStatus };
+    return { ok: true, choiceIndex, choice, gainedPoints: event.points, status: this.trainingStatus };
   }
 
   // 固定イベントを開始する処理（仮：サーバとつなぐまではダミーの問題を出す）

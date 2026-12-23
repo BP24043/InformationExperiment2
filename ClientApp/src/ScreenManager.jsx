@@ -57,7 +57,8 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   const [week, setWeek] = useState(1);
   const [trainingStatus, setTrainingStatus] = useState(() => PROFESSORS["yamazaki"].baseStatus);
   const [event, setEvent] = useState(null);
-  const [eventChoice, setEventChoice] = useState(null);
+  /* 選んだ選択肢のコメントと獲得ポイント（割り振り画面で使う） */
+  const [eventResult, setEventResult] = useState(null);
   /* 選択肢ごとの選んだ回数（choiceId がキー）．育成を始めるたびに0に戻す */
   const [eventChoiceCounts, setEventChoiceCounts] = useState({});
   const [isMatched, setIsMatched] = useState(false);
@@ -257,7 +258,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
 
               const { choiceId } = result.choice;
               setTrainingStatus(result.status);
-              setEventChoice(result.choice);
+              setEventResult({ comment: result.choice.comment, gainedPoints: result.gainedPoints });
               setEventChoiceCounts({ ...eventChoiceCounts, [choiceId]: (eventChoiceCounts[choiceId] ?? 0) + 1 });
               moveToScreen(SCREEN.ALLOCATION);
             }}
@@ -295,9 +296,9 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         return (
           <AllocationScreen
             training={training}
-            points={previousScreen === SCREEN.QUIZ ? quizResult?.awardedPoints : eventChoice?.gainedPoints}
-            message={previousScreen === SCREEN.EVENT && eventChoice
-              ? `${eventChoice.comment} 強化ポイントを${eventChoice.gainedPoints}Pt入手した。強化しましょう`
+            points={previousScreen === SCREEN.QUIZ ? quizResult?.awardedPoints : eventResult?.gainedPoints}
+            message={previousScreen === SCREEN.EVENT && eventResult
+              ? `${eventResult.comment} 強化ポイントを${eventResult.gainedPoints}Pt入手した。強化しましょう`
               : undefined}
             onAllocate={async (allocation) => {
               const result = await gameClient.allocatePoints(allocation, training.status);

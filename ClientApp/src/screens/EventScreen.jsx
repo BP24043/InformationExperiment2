@@ -32,7 +32,7 @@ function EventScreen({ event = DUMMY_EVENT_DETAILS[1], counts = {}, onSelectChoi
             {STATUS_DEFS.filter(({ key }) => choice.up[key] > 0).map(({ key, name, unit }) => (
               <span key={key}>{name} <em>+{choice.up[key]}{unit ?? ""}</em></span>
             ))}
-            <span>強化ポイント <em>+{choice.gainedPoints}Pt</em></span>
+            <span>強化ポイント <em>+{event.points}Pt</em></span>
           </span>
           <span className={styles.comment}>
             {choice.comment}
