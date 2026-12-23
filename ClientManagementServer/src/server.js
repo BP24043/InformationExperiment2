@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { WebSocketServer } from "ws";
 import { AccountDBAccessor } from "./AccountDBAccessor.js";
 import { AuthManager } from "./Auth/AuthManager.js";
