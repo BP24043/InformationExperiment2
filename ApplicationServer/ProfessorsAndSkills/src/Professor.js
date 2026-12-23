@@ -1,3 +1,5 @@
+import { StatusType } from "./StatusType.js";
+
 export class Professor {
     constructor() {
         this.type = "";
@@ -17,24 +19,26 @@ export class Professor {
      */
     addStatus(statusType, points) {
         switch (statusType) {
-            case "HP":
+            case StatusType.HP:
                 this.hp += points;
                 break;
-            case "ATTACK":
+            case StatusType.ATTACK:
                 this.attack += points;
                 break;
-            case "DEFENSE":
+            case StatusType.DEFENSE:
                 this.defense += points;
                 break;
-            case "SPEED":
+            case StatusType.SPEED:
                 this.speed += points;
                 break;
-            case "CRITICAL_RATE":
+            case StatusType.CRITICAL_RATE:
                 this.criticalRate += points;
                 break;
-            case "ACCURACY":
+            case StatusType.ACCURACY:
                 this.accuracy += points;
                 break;
+            default:
+                throw new Error(`Unknown status type: ${statusType}`);
         }
     }
 
