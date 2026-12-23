@@ -2,7 +2,7 @@
 class RecordManager {
 	// 戦績管理クラスを初期化する
 	constructor() {
-		// TODO: DBAccessorとの連携
+		// TODO: BattleDBAccessorとの連携
 	}
 
 	// 指定されたユーザの戦績を取得する
