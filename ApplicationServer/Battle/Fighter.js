@@ -35,9 +35,9 @@ class Fighter {
 	}
 
 	// 指定された技が使用可能か判定する
-	canUse(skill) {
+	canUse(skillId) {
 		// TODO: 技の使用可否判定
-        return this.remainingUses.get(skill) > 0;
+        return (this.remainingUses.get(skillId) ?? 0) > 0;
 	}
 }
 
