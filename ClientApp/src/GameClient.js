@@ -1,5 +1,5 @@
-import { DUMMY_QUIZ, DUMMY_QUIZ_RESULT } from "./data/dummyData.js";
-import { applyAllocation, randomAllocation } from "./utils/status.js";
+import { DUMMY_EVENT_DETAILS, DUMMY_QUIZ, DUMMY_QUIZ_RESULT } from "./data/dummyData.js";
+import { addStatus, applyAllocation, randomAllocation } from "./utils/status.js";
 
 class GameClient {
   constructor(connection) {
@@ -9,6 +9,7 @@ class GameClient {
     this.selectedTrainingProfessorTypeId = null;
     this.selectedTrainingSkillIds = [];
     this.selectedEventId = null;
+    this.currentEvent = null;
     this.selectedEventChoiceIndex = null;
     this.fixedEventStarted = false;
     this.currentQuiz = null;
@@ -73,14 +74,20 @@ class GameClient {
   }
 
   // 発生したイベントの選択肢を選ぶ処理
+  // 仮：サーバとつなぐまではダミーのイベント内容を返す
   async selectEvent(eventId) {
     this.selectedEventId = eventId;
-    return { ok: true, eventId };
+    this.currentEvent = DUMMY_EVENT_DETAILS[eventId];
+    return { ok: true, eventId, event: this.currentEvent };
   }
 
-  async selectEventChoice(choiceIndex) {
+  // イベントの選択肢を選び、その効果を能力値に反映する処理
+  // 仮：サーバとつなぐまではクライアントで計算する（サーバができたら、サーバが返した能力値に置き換える）
+  async selectEventChoice(choiceIndex, status = this.trainingStatus) {
     this.selectedEventChoiceIndex = choiceIndex;
-    return { ok: true, choiceIndex };
+    const choice = (this.currentEvent ?? DUMMY_EVENT_DETAILS[1]).choices[choiceIndex];
+    this.trainingStatus = addStatus(status, choice.up);
+    return { ok: true, choiceIndex, choice, status: this.trainingStatus };
   }
 
   // 固定イベントを開始する処理（仮：サーバとつなぐまではダミーの問題を出す）

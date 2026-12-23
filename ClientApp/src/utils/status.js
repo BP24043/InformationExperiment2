@@ -54,16 +54,25 @@ export function isCapped(key, value) {
   return def.cap !== undefined && value >= def.cap;
 }
 
+/* 上限を超えないようにした値 */
+function cappedValue(key, value) {
+  const def = defOf(key);
+  return def.cap !== undefined ? Math.min(def.cap, value) : value;
+}
+
 /* points 分上げた後の能力値（上限を超えない） */
 export function raisedValue(key, value, points) {
-  const def = defOf(key);
-  const raised = value + def.step * points;
-  return def.cap !== undefined ? Math.min(def.cap, raised) : raised;
+  return cappedValue(key, value + stepOf(key) * points);
 }
 
 /* 割り振りを反映した能力値 */
 export function applyAllocation(status, allocation) {
   return Object.fromEntries(STATUS_KEYS.map((key) => [key, raisedValue(key, status[key], allocation[key] ?? 0)]));
+}
+
+/* イベントの効果（上がる量そのもの）を反映した能力値 */
+export function addStatus(status, up) {
+  return Object.fromEntries(STATUS_KEYS.map((key) => [key, cappedValue(key, status[key] + (up[key] ?? 0))]));
 }
 
 /* ポイントを上限に達していない能力値へランダムに振り分ける（クイズ不正解のとき）．全部上限なら余りは振らない */

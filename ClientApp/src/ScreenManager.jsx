@@ -56,6 +56,10 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   const [selectedSkillIds, setSelectedSkillIds] = useState(DUMMY_TRAINING.skillIds);
   const [week, setWeek] = useState(1);
   const [trainingStatus, setTrainingStatus] = useState(() => PROFESSORS["yamazaki"].baseStatus);
+  const [event, setEvent] = useState(null);
+  const [eventChoice, setEventChoice] = useState(null);
+  /* 選択肢ごとの選んだ回数（choiceId がキー）．育成を始めるたびに0に戻す */
+  const [eventChoiceCounts, setEventChoiceCounts] = useState({});
   const [isMatched, setIsMatched] = useState(false);
   const [quiz, setQuiz] = useState(null);
   const [quizResult, setQuizResult] = useState(null);
@@ -207,6 +211,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
               setWeek(1);
               gameClient.startTraining(PROFESSORS[selectedTypeId].baseStatus);
               setTrainingStatus(PROFESSORS[selectedTypeId].baseStatus);
+              setEventChoiceCounts({});
               moveToScreen(SCREEN.TRAINING);
             }}
             onBack={() => moveToScreen(SCREEN.TRAINING_PROFESSOR_SELECT)}
@@ -224,6 +229,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
                 return;
               }
 
+              setEvent(result.event);
               moveToScreen(SCREEN.EVENT);
             }}
             onStartFixedEvent={async () => {
@@ -241,12 +247,18 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.EVENT:
         return (
           <EventScreen
+            event={event ?? undefined}
+            counts={eventChoiceCounts}
             onSelectChoice={async (choiceIndex) => {
-              const result = await gameClient.selectEventChoice(choiceIndex);
+              const result = await gameClient.selectEventChoice(choiceIndex, training.status);
               if (!result?.ok) {
                 return;
               }
 
+              const { choiceId } = result.choice;
+              setTrainingStatus(result.status);
+              setEventChoice(result.choice);
+              setEventChoiceCounts({ ...eventChoiceCounts, [choiceId]: (eventChoiceCounts[choiceId] ?? 0) + 1 });
               moveToScreen(SCREEN.ALLOCATION);
             }}
           />
@@ -283,7 +295,10 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         return (
           <AllocationScreen
             training={training}
-            points={previousScreen === SCREEN.QUIZ ? quizResult?.awardedPoints : undefined}
+            points={previousScreen === SCREEN.QUIZ ? quizResult?.awardedPoints : eventChoice?.gainedPoints}
+            message={previousScreen === SCREEN.EVENT && eventChoice
+              ? `${eventChoice.comment} 強化ポイントを${eventChoice.gainedPoints}Pt入手した。強化しましょう`
+              : undefined}
             onAllocate={async (allocation) => {
               const result = await gameClient.allocatePoints(allocation, training.status);
 

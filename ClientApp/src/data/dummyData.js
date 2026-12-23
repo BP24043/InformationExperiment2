@@ -38,20 +38,48 @@ export const DUMMY_TRAINING = {
   skillIds: ["realtime", "lecture", "popquiz"],
 };
 
+/* eventId は Db の events（seed.sql の INSERT 順）に合わせている */
 export const DUMMY_EVENTS = [
-  { eventId: 1, letter: "A", name: ["学食で", "ご飯"], hint: "メニューで能力UP／強化3Pt", color: "#f08a24", icon: "cafeteria" },
-  { eventId: 2, letter: "B", name: ["研究室で", "ゼミ"], hint: "行動で能力UP／強化4Pt", color: "#7a4fd0", icon: "lab" },
-  { eventId: 3, letter: "C", name: ["体育館で", "運動"], hint: "運動で能力UP／強化4Pt", color: "#e8336f", icon: "gym" },
+  { eventId: 1, letter: "A", name: ["学食で", "ご飯"], hint: "メニューで能力UP＋強化Pt", color: "#f08a24", icon: "cafeteria" },
+  { eventId: 2, letter: "B", name: ["ジムで", "運動"], hint: "運動で能力UP＋強化Pt", color: "#e8336f", icon: "gym" },
+  { eventId: 3, letter: "C", name: ["研究室で", "ゼミ"], hint: "行動で能力UP＋強化Pt", color: "#7a4fd0", icon: "lab" },
 ];
 
-export const DUMMY_EVENT_DETAIL = {
-  title: "学食でご飯を食べる",
-  countLabel: "食べた回数",
-  choices: [
-    { label: "ラーメン", effects: [["素早さ", "+12"], ["クリティカル率", "+2%"]], comment: "早く食べられるので素早さUP！ にんにくでクリティカル率もUP", count: 0 },
-    { label: "カレー", effects: [["体力", "+36"], ["防御力", "+8"]], comment: "スパイスで体がポカポカ、体力UP！ 野菜で防御力もUP", count: 0 },
-    { label: "ハンバーグ定食", effects: [["攻撃力", "+12"], ["命中率", "+2%"]], comment: "ガッツリ肉で攻撃力UP！ よく噛んで集中力（命中率）もUP", count: 0 },
-  ],
+/*
+Db の events / event_choices に対応．up は up_hp などの列（上がる量そのもの．ポイント数ではない）．
+各イベントの1つ目の選択肢は seed.sql と同じ値．ほかは画面確認用．
+ */
+export const DUMMY_EVENT_DETAILS = {
+  1: {
+    eventId: 1,
+    title: "学食でご飯を食べる",
+    countLabel: "食べた回数",
+    choices: [
+      { choiceId: 1, label: "カレーを食べる", gainedPoints: 10, comment: "体力がみなぎった！", up: { hp: 10, defense: 5 } },
+      { choiceId: 4, label: "ラーメンを食べる", gainedPoints: 5, comment: "早く食べられるので素早さUP！ にんにくでクリティカル率もUP", up: { speed: 5, criticalRate: 2 } },
+      { choiceId: 5, label: "ハンバーグ定食を食べる", gainedPoints: 5, comment: "ガッツリ肉で攻撃力UP！ よく噛んで集中力（命中率）もUP", up: { attack: 5, accuracy: 2 } },
+    ],
+  },
+  2: {
+    eventId: 2,
+    title: "ジムで運動する",
+    countLabel: "運動した回数",
+    choices: [
+      { choiceId: 2, label: "ランニングマシンで軽く体を動かした", gainedPoints: 5, comment: "午後の講義に集中できた。", up: { speed: 5, accuracy: 5 } },
+      { choiceId: 6, label: "ベンチプレスに挑戦した", gainedPoints: 5, comment: "腕がパンパン。攻撃力UP！", up: { attack: 5, hp: 10 } },
+      { choiceId: 7, label: "サウナでととのった", gainedPoints: 10, comment: "心も体もリフレッシュ！", up: { defense: 5 } },
+    ],
+  },
+  3: {
+    eventId: 3,
+    title: "研究室でゼミをする",
+    countLabel: "参加した回数",
+    choices: [
+      { choiceId: 3, label: "学生の発表の矛盾を指摘した", gainedPoints: 5, comment: "学生の研究がさらに良くなった！", up: { speed: 5, criticalRate: 5 } },
+      { choiceId: 8, label: "最新の論文を紹介した", gainedPoints: 5, comment: "知識が深まり、狙いが正確に。", up: { accuracy: 5, attack: 5 } },
+      { choiceId: 9, label: "差し入れのお菓子を配った", gainedPoints: 10, comment: "研究室が和やかになった。", up: { hp: 10 } },
+    ],
+  },
 };
 
 /* Db の quizzes / quiz_choices に対応（seed_quiz.sql の Q1）．choiceNo は1始まり */
