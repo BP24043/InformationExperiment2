@@ -1,4 +1,4 @@
-import Ailment from "./Ailment";
+import Ailment from "./Ailment.js";
 
 // 対戦中のキャラクター情報を管理するクラス
 class Fighter {
@@ -10,6 +10,7 @@ class Fighter {
 		this.remainingUses = new Map();
 		this.ailment = null;
 		this.professorPhoto = professorPhoto;
+        this.skills = [];
 	}
 
 	// ダメージを受けてHPを減少させる
