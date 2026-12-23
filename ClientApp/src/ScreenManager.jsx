@@ -16,7 +16,7 @@ import MatchingScreen from "./screens/MatchingScreen.jsx";
 import BattleScreen from "./screens/BattleScreen.jsx";
 import BattleResultScreen from "./screens/BattleResultScreen.jsx";
 import RankingScreen from "./screens/RankingScreen.jsx";
-import { DUMMY_QUIZ, DUMMY_RANKING, DUMMY_TRAINING } from "./data/dummyData.js";
+import { DUMMY_BATTLE_RESULT, DUMMY_QUIZ, DUMMY_RANKING, DUMMY_TRAINING } from "./data/dummyData.js";
 import { PROFESSORS } from "./data/professors.js";
 
 const SCREEN = Object.freeze({
@@ -117,6 +117,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   /* ログイン中は gameClient のデータを渡す．#画面名 で直接開いたとき（未ログイン）は各画面のダミーを使う */
   const user = gameClient.user ?? undefined;
   const trainedProfessors = user ? gameClient.trainedProfessors : undefined;
+  const battleProfessor = trainedProfessors?.find((item) => item.professorId === gameClient.selectedBattleProfessorId);
   const rankingRows = user ? [...DUMMY_RANKING.filter((row) => row.userId !== user.userId), user] : undefined;
 
   const renderScreen = () => {
@@ -353,6 +354,8 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.BATTLE:
         return (
           <BattleScreen
+            me={user}
+            myProfessor={battleProfessor && { ...battleProfessor, hp: battleProfessor.status.hp, maxHp: battleProfessor.status.hp }}
             onSelectSkill={async (skillId) => {
               const result = await gameClient.selectBattleSkill(skillId);
               if (result?.ok) {
@@ -368,6 +371,9 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.BATTLE_RESULT:
         return (
           <BattleResultScreen
+            result={battleProfessor && { ...DUMMY_BATTLE_RESULT, myProfessorName: battleProfessor.name, rate: user.rate }}
+            user={user}
+            typeId={battleProfessor?.typeId}
             onBattleAgain={() => moveToScreen(SCREEN.MATCHING)}
             onOpenRanking={() => moveToScreen(SCREEN.RANKING)}
             onReturnToTitle={() => moveToScreen(SCREEN.MODE_SELECT)}

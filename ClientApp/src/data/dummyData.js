@@ -38,7 +38,10 @@ export const DUMMY_TRAINING = {
   skillIds: ["realtime", "lecture", "popquiz"],
 };
 
-/* イベントごとの強化ポイント（eventId がキー）．どの選択肢を選んでも同じ */
+/*
+イベントごとの強化ポイント（eventId がキー）．どの選択肢を選んでも同じ．
+Db では event_choices.gained_points に、同じイベントの選択肢すべて同じ値を入れる．
+ */
 const EVENT_POINTS = { 1: 3, 2: 4, 3: 4 };
 
 /* eventId は Db の events（seed.sql の INSERT 順）に合わせている */
