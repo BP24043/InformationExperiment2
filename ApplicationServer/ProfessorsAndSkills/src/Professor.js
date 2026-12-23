@@ -4,12 +4,13 @@ export class Professor {
     constructor() {
         this.type = "";
         this.name = "";
-        this.attack = 0;
-        this.defense = 0;
-        this.hp = 0;
-        this.speed = 0;
-        this.accuracy = 0;
-        this.criticalRate = 0;
+        this.attack = 100;
+        this.defense = 20;
+        this.maxHp = 100;
+        this.hp = 100;
+        this.speed = 100;
+        this.accuracy = 40;
+        this.criticalRate = 10;
         this.rank = "";
         this.setSkills = [];
     }
@@ -20,7 +21,7 @@ export class Professor {
     addStatus(statusType, points) {
         switch (statusType) {
             case StatusType.HP:
-                this.hp += points;
+                this.hp = Math.min(this.hp + points, this.maxHp);
                 break;
             case StatusType.ATTACK:
                 this.attack += points;
@@ -53,11 +54,7 @@ export class Professor {
      * ダメージを受ける処理
      */
     takeDamage(damage) {
-        this.hp -= damage;
-
-        if (this.hp < 0) {
-            this.hp = 0;
-        }
+        this.hp = Math.max(this.hp - damage, 0);
     }
 
     /*
@@ -86,17 +83,19 @@ export class Professor {
      */
     getStatus(statusType) {
         switch (statusType) {
-            case "HP":
+            case StatusType.HP:
                 return this.hp;
-            case "ATTACK":
+            case StatusType.MAXHP:
+                return this.maxHp;
+            case StatusType.ATTACK:
                 return this.attack;
-            case "DEFENSE":
+            case StatusType.DEFENSE:
                 return this.defense;
-            case "SPEED":
+            case StatusType.SPEED   :
                 return this.speed;
-            case "CRITICAL_RATE":
+            case StatusType.CRITICAL_RATE:
                 return this.criticalRate;
-            case "ACCURACY":
+            case StatusType.ACCURACY:
                 return this.accuracy;
             default:
                 throw new Error("Invalid status type: " + statusType);

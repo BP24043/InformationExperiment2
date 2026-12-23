@@ -9,7 +9,7 @@ export class HealSkill extends Skill {
 
     executeEffect(user, target) {
         const amount = Math.floor(user.maxHp * this.healPercentage / 100);
-        user.heal(amount);
+        user.addStatus(StatusType.HP, amount);
     }
 
 }
