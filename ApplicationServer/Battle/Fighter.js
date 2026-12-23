@@ -1,3 +1,5 @@
+import Ailment from "./Ailment";
+
 // 対戦中のキャラクター情報を管理するクラス
 class Fighter {
 	// 対戦開始時のキャラクター情報を初期化する
@@ -39,6 +41,23 @@ class Fighter {
 		// TODO: 技の使用可否判定
         return (this.remainingUses.get(skillId) ?? 0) > 0;
 	}
+
+    // 状態異常を付与する
+    setAilment(ailment) {
+        this.ailment = ailment;
+    }
+
+    // 状態異常を解除する
+    clearAilment() {
+        this.ailment = null;
+    }
+
+    // 状態異常中か判定する
+    hasAilment() {
+        return this.ailment !== null && this.ailment.isActive;
+    }
+
+
 }
 
 export default Fighter;
