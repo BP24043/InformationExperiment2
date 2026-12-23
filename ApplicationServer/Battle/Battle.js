@@ -193,14 +193,14 @@ class Battle {
         // 対戦終了判定
         if (this.fighters.some((fighter) => fighter.isDown())) {
             this.battleResult = this.judge();
-            this.state = BattleStatus.FINISHED;
+            this.state = BattleStatus.FINISHING;
             return this.turnResult;
         }
 
         // 最大ターン数に到達したか確認
         if (this.turn >= Battle.MAX_TURN) {
             this.battleResult = this.judge(EndReason.TURN_LIMIT);
-            this.state = BattleStatus.FINISHED;
+            this.state = BattleStatus.FINISHING;
             return this.turnResult;
         }
 
@@ -323,7 +323,7 @@ class Battle {
             remainingHp
         );
 
-        this.state = BattleStatus.FINISHED;
+        this.state = BattleStatus.FINISHING;
 
         return this.battleResult;
     }
