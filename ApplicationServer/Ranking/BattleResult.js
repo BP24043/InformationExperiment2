@@ -10,4 +10,4 @@ class BattleResult {
 	}
 }
 
-module.exports = BattleResult;
+export default BattleResult;

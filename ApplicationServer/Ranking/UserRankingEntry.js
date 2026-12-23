@@ -8,4 +8,4 @@ class UserRankingEntry {
 	}
 }
 
-module.exports = UserRankingEntry;
+export default UserRankingEntry;

@@ -51,4 +51,4 @@ class BattleManager {
 	}
 }
 
-module.exports = BattleManager;
+export default BattleManager;

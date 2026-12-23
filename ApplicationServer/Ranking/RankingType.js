@@ -6,4 +6,4 @@ const RankingType = Object.freeze({
 	RATE: "RATE"
 });
 
-module.exports = RankingType;
+export default RankingType;

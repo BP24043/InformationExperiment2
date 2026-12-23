@@ -9,4 +9,4 @@ class TurnResult {
 	}
 }
 
-module.exports = TurnResult;
+export default TurnResult;

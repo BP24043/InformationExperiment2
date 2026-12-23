@@ -6,4 +6,4 @@ const BattleStatus = Object.freeze({
 	FINISHING: "FINISHING"
 });
 
-module.exports = BattleStatus;
+export default BattleStatus;

@@ -6,4 +6,4 @@ const ReactionType = Object.freeze({
 	THANKS: "THANKS"
 });
 
-module.exports = ReactionType;
+export default ReactionType;

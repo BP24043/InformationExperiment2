@@ -16,4 +16,4 @@ class RankingManager {
 	}
 }
 
-module.exports = RankingManager;
+export default RankingManager;

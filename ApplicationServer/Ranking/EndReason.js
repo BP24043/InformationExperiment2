@@ -6,4 +6,4 @@ const EndReason = Object.freeze({
 	FORFEIT: "FORFEIT"           //降参
 });
 
-module.exports = EndReason;
+export default EndReason;

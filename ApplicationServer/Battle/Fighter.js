@@ -36,4 +36,4 @@ class Fighter {
 	}
 }
 
-module.exports = Fighter;
+export default Fighter;

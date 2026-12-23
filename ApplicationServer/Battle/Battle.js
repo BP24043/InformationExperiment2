@@ -1,4 +1,4 @@
-const BattleStatus = require("./BattleStatus");
+import BattleStatus from "./BattleStatus";
 
 // 1試合分の対戦を管理するクラス
 class Battle {
@@ -65,4 +65,4 @@ class Battle {
 	}
 }
 
-module.exports = Battle;
+export default Battle;

@@ -16,4 +16,4 @@ class RecordManager {
 	}
 }
 
-module.exports = RecordManager;
+export default RecordManager;

@@ -42,4 +42,4 @@ class BattleRecord {
 	}
 }
 
-module.exports = BattleRecord;
+export default BattleRecord;
