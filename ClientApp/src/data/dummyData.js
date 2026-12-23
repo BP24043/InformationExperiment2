@@ -54,10 +54,24 @@ export const DUMMY_EVENT_DETAIL = {
   ],
 };
 
+/* Db の quizzes / quiz_choices に対応（seed_quiz.sql の Q1）．choiceNo は1始まり */
 export const DUMMY_QUIZ = {
-  label: "中間テスト",
-  question: "現在使われている暗号化の手法で大量データ送信に向いているのは？",
-  choices: ["公開鍵暗号方式", "南京錠暗号方式", "共通鍵暗号方式"],
+  quizId: 1,
+  question: "DNSにおいて、ホスト名（ドメイン名）からIPアドレスを解決することを何と呼ぶか？",
+  choices: [
+    { choiceNo: 1, text: "正引き" },
+    { choiceNo: 2, text: "逆引き" },
+    { choiceNo: 3, text: "フラッディング" },
+  ],
+  rewardPoints: 15,
+};
+
+/* Db の quiz_answers に対応．サーバとつなぐまでは画面側でこの形を作る */
+export const DUMMY_QUIZ_RESULT = {
+  selectedChoiceNo: 2,
+  correctChoiceNo: 1,
+  isCorrect: false,
+  awardedPoints: 15,
 };
 
 export const DUMMY_OPPONENT = {

@@ -1,3 +1,5 @@
+import { DUMMY_QUIZ, DUMMY_QUIZ_RESULT } from "./data/dummyData.js";
+
 class GameClient {
   constructor(connection) {
     this.connection = connection;
@@ -8,7 +10,8 @@ class GameClient {
     this.selectedEventId = null;
     this.selectedEventChoiceIndex = null;
     this.fixedEventStarted = false;
-    this.quizAnswerIndex = null;
+    this.currentQuiz = null;
+    this.quizAnswerChoiceNo = null;
     this.trainingAllocation = null;
     this.trainingStatus = null;
     this.selectedBattleProfessorId = null;
@@ -79,18 +82,25 @@ class GameClient {
     return { ok: true, choiceIndex };
   }
 
-  // 固定イベントを開始する処理
+  // 固定イベントを開始する処理（仮：サーバとつなぐまではダミーの問題を出す）
   async startFixedEvent() {
     this.fixedEventStarted = true;
-    return { ok: true };
-
+    this.currentQuiz = DUMMY_QUIZ;
+    return { ok: true, quiz: this.currentQuiz };
   }
 
-  // クイズの選択肢に回答する処理
-  async answerQuiz(choiceIndex) {
-    this.quizAnswerIndex = choiceIndex;
-    return { ok: true, choiceIndex };
-
+  // クイズの選択肢に回答する処理（choiceNo は1始まり）
+  // 仮：サーバとつなぐまではダミーの正解番号で判定する．ポイントは正解・不正解で同じ
+  async answerQuiz(choiceNo) {
+    this.quizAnswerChoiceNo = choiceNo;
+    const { correctChoiceNo } = DUMMY_QUIZ_RESULT;
+    const result = {
+      selectedChoiceNo: choiceNo,
+      correctChoiceNo,
+      isCorrect: choiceNo === correctChoiceNo,
+      awardedPoints: (this.currentQuiz ?? DUMMY_QUIZ).rewardPoints,
+    };
+    return { ok: true, result };
   }
 
   // 教授の能力値にポイントを割り振る処理

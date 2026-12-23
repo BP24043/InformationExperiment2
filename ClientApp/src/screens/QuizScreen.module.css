@@ -66,3 +66,23 @@
     transform: translate(-50%, -50%) rotate(-8deg) scale(2.2);
   }
 }
+
+.points {
+  position: absolute;
+  left: 280px;
+  top: 610px;
+  margin: 0;
+  color: #fff;
+  font-size: 32px;
+  font-weight: 900;
+  text-shadow: 3px 0 0 var(--navy), -3px 0 0 var(--navy), 0 3px 0 var(--navy), 0 -3px 0 var(--navy);
+}
+
+.nextButton {
+  position: absolute;
+  right: 280px;
+  top: 600px;
+  width: 220px;
+  height: 70px;
+  font-size: 28px;
+}

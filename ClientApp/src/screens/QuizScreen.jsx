@@ -3,43 +3,48 @@ import classroom from "../assets/game/classroom.jpg";
 import { DUMMY_QUIZ } from "../data/dummyData.js";
 
 /*
-result を渡すと正解・不正解を表示する（例：{ selectedIndex: 0, correctIndex: 2 }）．
+quiz は Db の quizzes / quiz_choices の形（choiceNo は1始まり）．label は「中間テスト」など週から決まる名前．
+result を渡すと正解・不正解と獲得ポイントを表示する（例：DUMMY_QUIZ_RESULT）．
  */
-function QuizScreen({ quiz = DUMMY_QUIZ, result = null, onAnswer }) {
-  const optionState = (index) => {
+function QuizScreen({ quiz = DUMMY_QUIZ, label = "中間テスト", result = null, onAnswer, onNext }) {
+  const optionState = (choiceNo) => {
     if (!result) {
       return "";
     }
-    if (index === result.correctIndex) {
+    if (choiceNo === result.correctChoiceNo) {
       return styles.correct;
     }
-    return index === result.selectedIndex ? styles.wrong : "";
+    return choiceNo === result.selectedChoiceNo ? styles.wrong : "";
   };
-
-  const isCorrect = result && result.selectedIndex === result.correctIndex;
 
   return (
     <main className="screen pop">
       <img className="full-bg" src={classroom} alt="" />
-      <div className={`banner ${styles.banner}`}>{quiz.label}：{quiz.question}</div>
+      <div className={`banner ${styles.banner}`}>{label}：{quiz.question}</div>
 
       {quiz.choices.map((choice, index) => (
         <button
-          key={choice}
-          className={`${styles.option} ${optionState(index)}`}
+          key={choice.choiceNo}
+          className={`${styles.option} ${optionState(choice.choiceNo)}`}
           style={{ top: 250 + index * 116 }}
           type="button"
           disabled={result !== null}
-          onClick={() => onAnswer(index)}
+          onClick={() => onAnswer(choice.choiceNo)}
         >
-          ・{choice}
+          ・{choice.text}
         </button>
       ))}
 
       {result && (
-        <div className={`${styles.stamp} ${isCorrect ? styles.stampCorrect : styles.stampWrong}`}>
-          {isCorrect ? "正解！" : "不正解…"}
-        </div>
+        <>
+          <div className={`${styles.stamp} ${result.isCorrect ? styles.stampCorrect : styles.stampWrong}`}>
+            {result.isCorrect ? "正解！" : "不正解…"}
+          </div>
+          <p className={styles.points}>強化ポイント +{result.awardedPoints}Pt</p>
+          <button className={`pill ${styles.nextButton}`} type="button" onClick={onNext}>
+            次へ
+          </button>
+        </>
       )}
     </main>
   );

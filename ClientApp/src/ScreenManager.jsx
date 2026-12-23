@@ -16,7 +16,7 @@ import MatchingScreen from "./screens/MatchingScreen.jsx";
 import BattleScreen from "./screens/BattleScreen.jsx";
 import BattleResultScreen from "./screens/BattleResultScreen.jsx";
 import RankingScreen from "./screens/RankingScreen.jsx";
-import { DUMMY_RANKING, DUMMY_TRAINING } from "./data/dummyData.js";
+import { DUMMY_QUIZ, DUMMY_RANKING, DUMMY_TRAINING } from "./data/dummyData.js";
 import { PROFESSORS } from "./data/professors.js";
 
 const SCREEN = Object.freeze({
@@ -38,8 +38,8 @@ const SCREEN = Object.freeze({
   RANKING: "ranking",
 });
 
-/* 仮：大イベント（クイズ）がある週．班で決まった週に合わせて変更する */
-const FIXED_EVENT_WEEKS = { 6: "中間テスト", 14: "期末テスト" };
+/* 大イベント（クイズ）がある週．Db の quiz_answers の week IN (7, 14) に合わせている */
+const FIXED_EVENT_WEEKS = { 7: "中間テスト", 14: "期末テスト" };
 
 /* 開発中だけ、アドレスの最後に #training のように画面名を付けるとその画面から始められる */
 const firstScreen = () => {
@@ -56,6 +56,8 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   const [selectedSkillIds, setSelectedSkillIds] = useState(DUMMY_TRAINING.skillIds);
   const [week, setWeek] = useState(1);
   const [isMatched, setIsMatched] = useState(false);
+  const [quiz, setQuiz] = useState(null);
+  const [quizResult, setQuizResult] = useState(null);
 
   const moveToScreen = (screenName) => {
     if (screenName === SCREEN.MATCHING) {
@@ -202,7 +204,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         return (
           <TrainingScreen
             training={training}
-            fixedEvent={fixedEventName ? { name: fixedEventName, points: 10 } : null}
+            fixedEvent={fixedEventName ? { name: fixedEventName, points: DUMMY_QUIZ.rewardPoints } : null}
             onSelectEvent={async (eventId) => {
               const result = await gameClient.selectEvent(eventId);
               if (!result?.ok) {
@@ -214,6 +216,8 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
             onStartFixedEvent={async () => {
               const result = await gameClient.startFixedEvent();
               if (result?.ok) {
+                setQuiz(result.quiz);
+                setQuizResult(null);
                 moveToScreen(SCREEN.QUIZ);
               }
             }}
@@ -238,12 +242,16 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.QUIZ:
         return (
           <QuizScreen
-            onAnswer={async (choiceIndex) => {
-              const result = await gameClient.answerQuiz(choiceIndex);
+            quiz={quiz ?? undefined}
+            label={fixedEventName}
+            result={quizResult}
+            onAnswer={async (choiceNo) => {
+              const result = await gameClient.answerQuiz(choiceNo);
               if (result?.ok) {
-                moveToScreen(SCREEN.ALLOCATION);
+                setQuizResult(result.result);
               }
             }}
+            onNext={() => moveToScreen(SCREEN.ALLOCATION)}
           />
         );
 
@@ -251,6 +259,7 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         return (
           <AllocationScreen
             training={training}
+            points={previousScreen === SCREEN.QUIZ ? quizResult?.awardedPoints : undefined}
             onAllocate={async (allocation) => {
               const result = await gameClient.allocatePoints(allocation);
 
