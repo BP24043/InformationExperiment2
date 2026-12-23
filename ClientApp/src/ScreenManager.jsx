@@ -16,7 +16,7 @@ import MatchingScreen from "./screens/MatchingScreen.jsx";
 import BattleScreen from "./screens/BattleScreen.jsx";
 import BattleResultScreen from "./screens/BattleResultScreen.jsx";
 import RankingScreen from "./screens/RankingScreen.jsx";
-import { DUMMY_TRAINING } from "./data/dummyData.js";
+import { DUMMY_RANKING, DUMMY_TRAINING } from "./data/dummyData.js";
 import { PROFESSORS } from "./data/professors.js";
 
 const SCREEN = Object.freeze({
@@ -96,6 +96,11 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   };
   const fixedEventName = FIXED_EVENT_WEEKS[week];
 
+  /* ログイン中は gameClient のデータを渡す．#画面名 で直接開いたとき（未ログイン）は各画面のダミーを使う */
+  const user = gameClient.user ?? undefined;
+  const trainedProfessors = user ? gameClient.trainedProfessors : undefined;
+  const rankingRows = user ? [...DUMMY_RANKING.filter((row) => row.userId !== user.userId), user] : undefined;
+
   const renderScreen = () => {
     switch (currentScreen) {
       case SCREEN.REGISTER:
@@ -137,14 +142,20 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.TITLE:
         return (
           <TitleScreen
+            userId={user?.userId}
             onStartGame={() => moveToScreen(SCREEN.MODE_SELECT)}
-            onLogout={() => moveToScreen(SCREEN.LOGIN)}
+            onLogout={() => {
+              gameClient.logout();
+              moveToScreen(SCREEN.LOGIN);
+            }}
           />
         );
 
       case SCREEN.MODE_SELECT:
         return (
           <ModeSelectScreen
+            user={user}
+            trainedCount={trainedProfessors?.length}
             onSelectTraining={() => moveToScreen(SCREEN.TRAINING_PROFESSOR_SELECT)}
             onSelectBattle={() => moveToScreen(SCREEN.BATTLE_PROFESSOR_SELECT)}
             onOpenRanking={() => moveToScreen(SCREEN.RANKING)}
@@ -274,6 +285,8 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
       case SCREEN.BATTLE_PROFESSOR_SELECT:
         return (
           <BattleProfessorSelectScreen
+            professors={trainedProfessors}
+            user={user}
             onRequestRandomMatch={async (professorId) => {
               const result = await gameClient.startRandomMatch(professorId);
               if (result?.ok) {
@@ -320,7 +333,13 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
         );
 
       case SCREEN.RANKING:
-        return <RankingScreen onBack={() => moveToScreen(previousScreen)} />;
+        return (
+          <RankingScreen
+            rows={rankingRows}
+            myUserId={user?.userId}
+            onBack={() => moveToScreen(previousScreen)}
+          />
+        );
 
       default:
         return <p>指定された画面がありません。</p>;

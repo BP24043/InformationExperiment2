@@ -26,7 +26,7 @@ class GameClient {
     });
 
     this.user = result.user;
-    this.trainedProfessors = result.trainedProfessors;
+    this.trainedProfessors = [...result.trainedProfessors];
     return {
       ok: true,
       ...result,
@@ -48,7 +48,7 @@ class GameClient {
     });
 
     this.user = result.user;
-    this.trainedProfessors = result.trainedProfessors;
+    this.trainedProfessors = [...result.trainedProfessors];
     return {
       ok: true,
       ...result,
