@@ -1,0 +1,28 @@
+/*
+ クライアントとサーバでやり取りするメッセージの種類
+ 値は名前と同じ文字列にする
+ */
+export const MessageType = Object.freeze({
+    // 育成
+    GET_PROFESSOR_INFO: "GET_PROFESSOR_INFO",
+    GET_SKILL_LIST: "GET_SKILL_LIST",
+    START_TRAINING: "START_TRAINING",
+    START_EVENT: "START_EVENT",
+    SELECT_CHOICE: "SELECT_CHOICE",
+    START_QUIZ: "START_QUIZ",
+    ANSWER_QUIZ: "ANSWER_QUIZ",
+    ALLOCATE: "ALLOCATE",
+    TRAINING_FINISH: "TRAINING_FINISH",
+    QUIT_TRAINING: "QUIT_TRAINING",
+
+    /*対戦（仮。対戦担当と決める）
+    REQUEST_RANDOM_MATCH: "REQUEST_RANDOM_MATCH",
+    CANCEL_MATCH: "CANCEL_MATCH",
+    BATTLE_START: "BATTLE_START",
+    USE_SKILL: "USE_SKILL",
+    SEND_REACTION: "SEND_REACTION",
+    */
+
+    // 共通
+    ERROR: "ERROR",
+});
