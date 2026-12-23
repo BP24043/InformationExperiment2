@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "```powershell\r cd \"C:\\任意のフォルダ\"\r git clone https://github.com/BP24043/InformationExperiment2\r ```",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start:client-management": "node ClientManagementServer/server.cjs"
+    "start:client-management": "node ClientManagementServer/src/server.js"
   },
   "repository": {
     "type": "git",
