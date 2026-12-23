@@ -242,7 +242,12 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
                 moveToScreen(SCREEN.QUIZ);
               }
             }}
-            onQuitTraining={() => moveToScreen(SCREEN.MODE_SELECT)}
+            onQuitTraining={async () => {
+              const result = await gameClient.quitTraining();
+              if (result?.ok) {
+                moveToScreen(SCREEN.MODE_SELECT);
+              }
+            }}
           />
         );
 

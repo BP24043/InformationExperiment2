@@ -6,16 +6,7 @@ class GameClient {
     this.connection = connection;
     this.user = null;
     this.trainedProfessors = [];
-    this.selectedTrainingProfessorTypeId = null;
-    this.selectedTrainingSkillIds = [];
-    this.selectedEventId = null;
-    this.currentEvent = null;
-    this.selectedEventChoiceIndex = null;
-    this.fixedEventStarted = false;
-    this.currentQuiz = null;
-    this.quizAnswerChoiceNo = null;
-    this.trainingAllocation = null;
-    this.trainingStatus = null;
+    this.resetTraining();
     this.selectedBattleProfessorId = null;
     this.isMatching = false;
     this.selectedBattleSkillId = null;
@@ -143,7 +134,29 @@ class GameClient {
     };
 
     this.trainedProfessors.push(professor);
+    this.resetTraining();
     return { ok: true, professor };
+  }
+
+  // 育成を中断する処理（途中までの育成データは保存しない）
+  // 仮：サーバとつないだら QUIT_TRAINING を送る
+  async quitTraining() {
+    this.resetTraining();
+    return { ok: true };
+  }
+
+  // 育成中の状態を空に戻す処理
+  resetTraining() {
+    this.selectedTrainingProfessorTypeId = null;
+    this.selectedTrainingSkillIds = [];
+    this.selectedEventId = null;
+    this.currentEvent = null;
+    this.selectedEventChoiceIndex = null;
+    this.fixedEventStarted = false;
+    this.currentQuiz = null;
+    this.quizAnswerChoiceNo = null;
+    this.trainingAllocation = null;
+    this.trainingStatus = null;
   }
 
   // 使用する教授を指定してランダムマッチを開始する処理

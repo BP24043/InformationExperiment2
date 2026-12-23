@@ -4,7 +4,7 @@ CREATE TABLE quizzes (
     quiz_id INT AUTO_INCREMENT PRIMARY KEY,
     question VARCHAR(500) NOT NULL,
     correct_choice_no TINYINT NOT NULL,
-    reward_points INT NOT NULL DEFAULT 15,
+    reward_points INT NOT NULL DEFAULT 10,
     CHECK (correct_choice_no IN (1, 2, 3))
 );
 
