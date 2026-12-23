@@ -63,15 +63,19 @@ export const DUMMY_QUIZ = {
     { choiceNo: 2, text: "逆引き" },
     { choiceNo: 3, text: "フラッディング" },
   ],
-  rewardPoints: 15,
+  rewardPoints: 10,
 };
 
-/* Db の quiz_answers に対応．サーバとつなぐまでは画面側でこの形を作る */
+/*
+Db の quiz_answers に対応．ポイントは正解・不正解とも10．
+autoAllocation はサーバからは来ず、不正解のときにクライアントが自動で振り分けて付け足す（能力値ごとのポイント数）．正解なら null．
+ */
 export const DUMMY_QUIZ_RESULT = {
   selectedChoiceNo: 2,
   correctChoiceNo: 1,
   isCorrect: false,
-  awardedPoints: 15,
+  awardedPoints: 10,
+  autoAllocation: { hp: 3, attack: 2, defense: 2, speed: 1, accuracy: 1, criticalRate: 1 },
 };
 
 export const DUMMY_OPPONENT = {

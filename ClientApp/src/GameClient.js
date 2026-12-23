@@ -1,4 +1,5 @@
 import { DUMMY_QUIZ, DUMMY_QUIZ_RESULT } from "./data/dummyData.js";
+import { randomAllocation } from "./utils/status.js";
 
 class GameClient {
   constructor(connection) {
@@ -90,15 +91,19 @@ class GameClient {
   }
 
   // クイズの選択肢に回答する処理（choiceNo は1始まり）
-  // 仮：サーバとつなぐまではダミーの正解番号で判定する．ポイントは正解・不正解で同じ
-  async answerQuiz(choiceNo) {
+  // 不正解なら、獲得ポイントをクライアント側で自動割り振りする（送信は allocatePoints で行う）
+  // 仮：サーバとつなぐまではダミーの正解番号で判定する
+  async answerQuiz(choiceNo, status = this.trainingStatus) {
     this.quizAnswerChoiceNo = choiceNo;
     const { correctChoiceNo } = DUMMY_QUIZ_RESULT;
+    const isCorrect = choiceNo === correctChoiceNo;
+    const awardedPoints = (this.currentQuiz ?? DUMMY_QUIZ).rewardPoints;
     const result = {
       selectedChoiceNo: choiceNo,
       correctChoiceNo,
-      isCorrect: choiceNo === correctChoiceNo,
-      awardedPoints: (this.currentQuiz ?? DUMMY_QUIZ).rewardPoints,
+      isCorrect,
+      awardedPoints,
+      autoAllocation: isCorrect ? null : randomAllocation(awardedPoints, status),
     };
     return { ok: true, result };
   }

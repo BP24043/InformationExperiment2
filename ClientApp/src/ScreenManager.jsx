@@ -98,6 +98,16 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
   };
   const fixedEventName = FIXED_EVENT_WEEKS[week];
 
+  /* 1週分の強化が終わったら次の週へ．最後の週なら育成結果へ */
+  const moveToNextWeek = () => {
+    if (week >= DUMMY_TRAINING.totalWeeks) {
+      moveToScreen(SCREEN.TRAINING_RESULT);
+      return;
+    }
+    setWeek(week + 1);
+    moveToScreen(SCREEN.TRAINING);
+  };
+
   /* ログイン中は gameClient のデータを渡す．#画面名 で直接開いたとき（未ログイン）は各画面のダミーを使う */
   const user = gameClient.user ?? undefined;
   const trainedProfessors = user ? gameClient.trainedProfessors : undefined;
@@ -246,12 +256,22 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
             label={fixedEventName}
             result={quizResult}
             onAnswer={async (choiceNo) => {
-              const result = await gameClient.answerQuiz(choiceNo);
+              const result = await gameClient.answerQuiz(choiceNo, training.status);
               if (result?.ok) {
                 setQuizResult(result.result);
               }
             }}
-            onNext={() => moveToScreen(SCREEN.ALLOCATION)}
+            onNext={async () => {
+              /* 不正解のときは自動で振り分けた結果を送り、割り振り画面を飛ばす */
+              if (!quizResult?.autoAllocation) {
+                moveToScreen(SCREEN.ALLOCATION);
+                return;
+              }
+              const result = await gameClient.allocatePoints(quizResult.autoAllocation);
+              if (result?.ok) {
+                moveToNextWeek();
+              }
+            }}
           />
         );
 
@@ -263,17 +283,9 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
             onAllocate={async (allocation) => {
               const result = await gameClient.allocatePoints(allocation);
 
-              if (!result?.ok) {
-                return;
+              if (result?.ok) {
+                moveToNextWeek();
               }
-
-              if (week >= DUMMY_TRAINING.totalWeeks) {
-                moveToScreen(SCREEN.TRAINING_RESULT);
-                return;
-              }
-
-              setWeek(week + 1);
-              moveToScreen(SCREEN.TRAINING);
             }}
           />
         );

@@ -54,6 +54,19 @@ export function isCapped(key, value) {
   return def.cap !== undefined && value >= def.cap;
 }
 
+/* ポイントを上限に達していない能力値へランダムに振り分ける（クイズ不正解のとき）．全部上限なら余りは振らない */
+export function randomAllocation(points, status) {
+  const allocation = Object.fromEntries(STATUS_KEYS.map((key) => [key, 0]));
+  for (let i = 0; i < points; i++) {
+    const candidates = STATUS_KEYS.filter((key) => !isCapped(key, status[key] + stepOf(key) * allocation[key]));
+    if (candidates.length === 0) {
+      break;
+    }
+    allocation[candidates[Math.floor(Math.random() * candidates.length)]] += 1;
+  }
+  return allocation;
+}
+
 /* バーの幅（%）。小さすぎて見えなくならないよう最低4% */
 export function barWidth(key, value) {
   return `${Math.max(4, ratioOf(key, value) * 100)}%`;

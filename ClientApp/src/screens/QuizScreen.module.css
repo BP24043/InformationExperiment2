@@ -86,3 +86,39 @@
   height: 70px;
   font-size: 28px;
 }
+
+.autoBox {
+  position: absolute;
+  left: 1024px;
+  top: 250px;
+  width: 226px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  font-size: 20px;
+  font-weight: 900;
+  animation: fade-up 0.35s ease-out;
+}
+
+.autoBox b {
+  color: var(--navy);
+  font-size: 22px;
+}
+
+.autoItem {
+  display: flex;
+  justify-content: space-between;
+}
+
+.autoItem em {
+  color: var(--pink2);
+  font-style: normal;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
