@@ -8,6 +8,15 @@ class GameClient {
   constructor(clientManagementConnection, applicationConnection = null) {
     this.clientManagementConnection = clientManagementConnection;
     this.applicationConnection = applicationConnection;
+    this.clearSession();
+
+    // 管理サーバーとの接続が切れると、その接続のトークンは失効する。
+    if (this.clientManagementConnection) {
+      this.clientManagementConnection.onDisconnect = () => this.clearSession();
+    }
+  }
+
+  clearSession() {
     this.user = null;
     this.token = null;
     this.trainedProfessors = [];
@@ -40,10 +49,7 @@ class GameClient {
         await this.sendClientManagementMessage(T.LOGOUT, { token: this.token });
       }
     } finally {
-      this.token = null;
-      this.user = null;
-      this.trainedProfessors = [];
-      this.resetTraining();
+      this.clearSession();
     }
   }
 
