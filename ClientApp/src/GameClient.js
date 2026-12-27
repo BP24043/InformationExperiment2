@@ -27,6 +27,24 @@ class GameClient {
     this.lastBattleReaction = null;
   }
 
+
+
+    async sendClientManagementMessage(type, data = {}) {
+    if (!this.clientManagementConnection) {
+      throw new Error("クライアント管理サーバーの接続先が未設定です");
+    }
+
+    return this.clientManagementConnection.send(type, data);
+  }
+
+  async sendApplicationMessage(type, data = {}) {
+    if (!this.applicationConnection) {
+      throw new Error("アプリケーションサーバーの接続先が未設定です");
+    }
+
+    return this.applicationConnection.send(type, data);
+  }
+
   async login(userId, password) {
     const result = await this.sendClientManagementMessage(T.LOGIN, { userId, password });
     this.token = result.token ?? null;
@@ -43,6 +61,16 @@ class GameClient {
     return { ok: true, ...result };
   }
 
+  // 管理サーバーが発行したトークンをアプリケーションサーバーに送る。
+  async verifyToken() {
+    const token = this.token;
+    if (!token) return false;
+
+    const result = await this.sendApplicationMessage(T.VERIFY_TOKEN, { token });
+    // 応答を待つ間にログアウトした場合は、古い検証結果を使わない。
+    return this.token === token && result?.valid === true;
+  }
+
   async logout() {
     try {
       if (this.token) {
@@ -53,21 +81,7 @@ class GameClient {
     }
   }
 
-  async sendClientManagementMessage(type, data = {}) {
-    if (!this.clientManagementConnection) {
-      throw new Error("クライアント管理サーバーの接続先が未設定です");
-    }
 
-    return this.clientManagementConnection.send(type, data);
-  }
-
-  async sendApplicationMessage(type, data = {}) {
-    if (!this.applicationConnection) {
-      throw new Error("アプリケーションサーバーの接続先が未設定です");
-    }
-
-    return this.applicationConnection.send(type, data);
-  }
 
   async selectTrainingProfessor(professorTypeId) {
     this.selectedTrainingProfessorTypeId = professorTypeId;
