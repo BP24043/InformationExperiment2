@@ -1,28 +1,11 @@
-import {
-  DUMMY_TRAINED_PROFESSORS,
-  DUMMY_USER,
-} from "../data/dummyData.js";
-
 class ServerConnection {
-  constructor(url = import.meta.env.VITE_WS_URL || "ws://localhost:8080") {
+  constructor(url = import.meta.env?.VITE_WS_URL || "ws://localhost:8001") {
     this.url = url;
-    this.socket = null;
-    //結果待ちのメッセージ
-    this.pending = new Map();
-    //接続完了待ちのPromise
-    this.connectionPromise = null;
-  }
-
-  async send(type, payload = {}) {
-    if (type === "LOGIN") {
-      return this.login(payload.userId, payload.password);
-    }
-
-    if (type === "REGISTER") {
-      return this.register(payload.userId, payload.password);
-    }
-
-    return this.sendToServer(type, payload);
+    this.socket = null;  //現在のWebSocketURL
+    this.pending = null;  //送信中のリクエスト
+    this.connectionPromise = null;  //接続完了待ち
+    this.connectionReject = null;  //接続失敗時の処理
+    this.onDisconnect = null;  //切断時に呼ばれる
   }
 
   connect() {
@@ -30,113 +13,132 @@ class ServerConnection {
       return Promise.resolve();
     }
 
+    //  接続中の場合
     if (this.connectionPromise) {
       return this.connectionPromise;
     }
 
     this.connectionPromise = new Promise((resolve, reject) => {
+      let socket;
+      this.connectionReject = reject;
+
       try {
-        this.socket = new WebSocket(this.url);
-
-        this.socket.addEventListener("open", () => {
-          resolve();
-        });
-
-        this.socket.addEventListener("message", (event) => {
-          let message;
-
-          try {
-            message = JSON.parse(event.data);
-          } catch {
-            this.rejectPending(new Error("サーバーから不正なメッセージを受信しました"));
-            return;
-          }
-
-          const pending = this.pending.get(message.type);
-          if (!pending) {
-            return;
-          }
-
-          this.pending.delete(message.type);
-          if (message.type === "ERROR") {
-            pending.reject(new Error(message.data?.message || "サーバー処理に失敗しました"));
-          } else {
-            pending.resolve(message.data);
-          }
-        });
-
-        this.socket.addEventListener("error", () => {
-          reject(new Error("サーバーへの接続に失敗しました"));
-        });
-
-        this.socket.addEventListener("close", () => {
-          this.rejectPending(new Error("サーバーとの接続が切断されました"));
-          this.socket = null;
-          this.connectionPromise = null;
-        });
+        socket = new WebSocket(this.url);
+        this.socket = socket;
       } catch {
         reject(new Error("サーバーへの接続を開始できませんでした"));
-      }
-    });
-
-    this.connectionPromise.finally(() => {
-      if (this.socket?.readyState !== WebSocket.OPEN) {
         this.connectionPromise = null;
+        return;
       }
-    }).catch(() => {
-      this.connectionPromise = null;
+
+      //接続成功時に呼ばれる
+      socket.addEventListener("open", () => {
+        if (this.socket === socket) {
+          this.connectionPromise = null;
+          this.connectionReject = null;
+          resolve();
+        }
+      });
+
+      //サーバーからメッセージを受信したときに呼ばれる
+      socket.addEventListener("message", (event) => {
+        if (this.socket !== socket) return;
+
+        let message;
+        try {
+          message = JSON.parse(event.data);
+        } catch {
+          this.close("サーバーから不正なメッセージを受信しました");
+          return;
+        }
+
+        if (message.type === "ERROR") {
+          this.finish(new Error(message.data?.message || "サーバー処理に失敗しました"));
+          return;
+        }
+
+        if (message.type !== this.pending?.type || !message.data) {
+          this.close("サーバーから予期しない応答を受信しました");
+          return;
+        }
+
+        this.finish(null, message.data);
+      });
+
+      //接続エラー時に呼ばれる
+      socket.addEventListener("error", () => {
+        if (this.socket === socket) {
+          this.close("サーバーへの接続に失敗しました");
+        }
+      });
+
+      //切断時に呼ばれる
+      socket.addEventListener("close", () => {
+        if (this.socket !== socket) return;
+
+        this.socket = null;
+        this.connectionPromise = null;
+        this.connectionReject?.(new Error("サーバーとの接続が切断されました"));
+        this.connectionReject = null;
+        this.finish(new Error("サーバーとの接続が切断されました"));
+        this.onDisconnect?.("サーバーとの接続が切断されました");
+      });
     });
 
     return this.connectionPromise;
   }
 
-  rejectPending(error) {
-    for (const pending of this.pending.values()) {
-      pending.reject(error);
+  //  サーバーにメッセージを送信し、応答を待つ
+  async send(type, data = {}) {
+    if (this.pending) {
+      throw new Error("通信中です。しばらくお待ちください");
     }
-    this.pending.clear();
-  }
 
-  async sendToServer(type, payload) {
     await this.connect();
 
+    const body = JSON.stringify({ type, data });
     return new Promise((resolve, reject) => {
-      this.pending.set(type, { resolve, reject });
-      this.socket.send(JSON.stringify({ type, data: payload }));
+      
+      //  １５秒以上応答がない場合はタイムアウト
+      const timer = setTimeout(() => {
+        this.close("通信がタイムアウトしました");
+      }, 15000);
+
+      this.pending = { type, resolve, reject, timer };
+
+      try {
+        this.socket.send(body);
+      } catch {
+        this.close("サーバーへの送信に失敗しました");
+      }
     });
   }
 
-  async register(userId, password) {
-    const accounts = JSON.parse(localStorage.getItem("gameAccounts") || "[]");
+  finish(error, data) {
+    const pending = this.pending;
+    if (!pending) return;
 
-    if (accounts.some((account) => account.userId === userId)) {
-      throw new Error("このユーザーIDは既に使用されています");
-    }
+    clearTimeout(pending.timer);
+    this.pending = null;
 
-    accounts.push({ userId, password });
-    localStorage.setItem("gameAccounts", JSON.stringify(accounts));
-
-    return {
-      user: { ...DUMMY_USER, userId },
-      trainedProfessors: [],
-    };
+    if (error) pending.reject(error);
+    else pending.resolve(data);
   }
 
-  async login(userId, password) {
-    const accounts = JSON.parse(localStorage.getItem("gameAccounts") || "[]");
+  //WebSocket接続をとじ、現在のリクエストを失敗させる
+  close(message = "サーバーとの接続が切断されました") {
+    const socket = this.socket;
+    this.socket = null;
+    this.connectionPromise = null;
+    this.connectionReject?.(new Error(message));
+    this.connectionReject = null;
+    this.finish(new Error(message));
 
-    if (accounts.length > 0) {
-      const account = accounts.find((item) => item.userId === userId);
-
-      if (!account || account.password !== password) {
-        throw new Error("ユーザーIDまたはパスワードが正しくありません");
-      }
+    if (socket) {
+      socket.close();
     }
 
-    return {
-      user: { ...DUMMY_USER, userId },
-      trainedProfessors: DUMMY_TRAINED_PROFESSORS,
-    };
+    this.onDisconnect?.(message);
   }
 }
 

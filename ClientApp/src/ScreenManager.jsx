@@ -47,7 +47,7 @@ const firstScreen = () => {
   return import.meta.env.DEV && Object.values(SCREEN).includes(name) ? name : SCREEN.LOGIN;
 };
 
-function ScreenManager({ gameClient, onLogin, onRegister }) {
+function ScreenManager({ gameClient, onLogin, onRegister, onLogout }) {
   const [currentScreen, setCurrentScreen] = useState(firstScreen);
   const [previousScreen, setPreviousScreen] = useState(SCREEN.MODE_SELECT);
   const [loginError, setLoginError] = useState("");
@@ -163,8 +163,12 @@ function ScreenManager({ gameClient, onLogin, onRegister }) {
           <TitleScreen
             userId={user?.userId}
             onStartGame={() => moveToScreen(SCREEN.MODE_SELECT)}
-            onLogout={() => {
-              gameClient.logout();
+            onLogout={async () => {
+              try {
+                await onLogout();
+              } catch (error) {
+                console.error("ログアウト失敗:", error);
+              }
               moveToScreen(SCREEN.LOGIN);
             }}
           />

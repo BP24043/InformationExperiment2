@@ -2,9 +2,12 @@ import { DUMMY_EVENT_DETAILS, DUMMY_QUIZ, DUMMY_QUIZ_RESULT } from "./data/dummy
 import { addStatus, applyAllocation, randomAllocation } from "./utils/status.js";
 
 class GameClient {
-  constructor(connection) {
-    this.connection = connection;
+  constructor(clientManagementConnection, applicationConnection = null) {
+    this.connection = clientManagementConnection;
+    this.clientManagementConnection = clientManagementConnection;
+    this.applicationConnection = applicationConnection;
     this.user = null;
+    this.token = null;
     this.trainedProfessors = [];
     this.resetTraining();
     this.selectedBattleProfessorId = null;
@@ -21,6 +24,7 @@ class GameClient {
       password,
     });
 
+    this.token = result.token ?? null;
     this.user = result.user;
     this.trainedProfessors = [...result.trainedProfessors];
     return {
@@ -30,9 +34,32 @@ class GameClient {
   }
 
   // ログイン中のユーザー情報を削除してログアウトする処理
-  logout() {
-    this.user = null;
-    this.trainedProfessors = [];
+  async logout() {
+    try {
+      if (this.token) {
+        await this.connection.send("LOGOUT", { token: this.token });
+      }
+    } finally {
+      this.token = null;
+      this.user = null;
+      this.trainedProfessors = [];
+    }
+  }
+
+  async sendClientManagementMessage(type, data = {}) {
+    if (!this.clientManagementConnection) {
+      throw new Error("クライアント管理サーバーの接続先が未設定です");
+    }
+
+    return this.clientManagementConnection.send(type, data);
+  }
+
+  async sendApplicationMessage(type, data = {}) {
+    if (!this.applicationConnection) {
+      throw new Error("アプリケーションサーバーの接続先が未設定です");
+    }
+
+    return this.applicationConnection.send(type, data);
   }
 
 
