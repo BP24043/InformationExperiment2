@@ -40,6 +40,7 @@ function App() {
       gameClient={gameClient}
       onLogin={handleLogin}
       onRegister={handleRegister}
+      onLogout={() => gameClient.logout()}
     />
   );
 }

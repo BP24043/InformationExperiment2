@@ -6,7 +6,7 @@ class SessionController {
     this.authManager = authManager;
     this.tokenManager = tokenManager;
     this.clientManager = clientManager;
-    this.userId = null;
+    this.token = null;
   }
 
   send(type, data = {}) {
@@ -31,7 +31,12 @@ class SessionController {
       switch (type) {
         case "REGISTER": {
           const account = await this.authManager.register(data.userId, data.password);
+          // 登録後はそのままタイトル画面に進むため、ログイン状態にする。
+          if (this.ws.readyState !== WebSocket.OPEN) return;
+          this.tokenManager.revoke(this.token);
+          this.token = this.tokenManager.create(account.userId);
           this.send("REGISTER", {
+            token: this.token,
             user: { userId: account.userId },
             trainedProfessors: [],
           });
@@ -39,7 +44,12 @@ class SessionController {
         }
         case "LOGIN": {
           const login = await this.authManager.login(data.userId, data.password);
-          this.userId = login.account.userId;
+          if (this.ws.readyState !== WebSocket.OPEN) {
+            this.tokenManager.revoke(login.token);
+            return;
+          }
+          this.tokenManager.revoke(this.token);
+          this.token = login.token;
           this.send("LOGIN", {
             token: login.token,
             user: { userId: login.account.userId },
@@ -61,7 +71,12 @@ class SessionController {
           break;
         }
         case "LOGOUT":
-          this.tokenManager.revoke(data.token);
+          if (!this.token || data.token !== this.token) {
+            this.send("ERROR", { message: "トークンが無効です" });
+            break;
+          }
+          this.tokenManager.revoke(this.token);
+          this.token = null;
           this.send("LOGOUT", { ok: true });
           break;
         default:
@@ -75,9 +90,8 @@ class SessionController {
   }
 
   onDisconnect() {
-    if (this.userId) {
-      this.tokenManager.revokeByUserId(this.userId);
-    }
+    this.tokenManager.revoke(this.token);
+    this.token = null;
     this.clientManager.remove(this.ws);
   }
 }
