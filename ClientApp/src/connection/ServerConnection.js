@@ -1,3 +1,5 @@
+import { MessageType as T } from "../../../SharedMessage/MessageType.js";
+
 class ServerConnection {
   constructor(url = import.meta.env?.VITE_WS_URL || "ws://localhost:8001") {
     this.url = url;
@@ -52,7 +54,7 @@ class ServerConnection {
           return;
         }
 
-        if (message.type === "ERROR") {
+        if (message.type === T.ERROR) {
           this.finish(new Error(message.data?.message || "サーバー処理に失敗しました"));
           return;
         }

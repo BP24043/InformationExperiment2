@@ -3,6 +3,12 @@
  値は名前と同じ文字列にする
  */
 export const MessageType = Object.freeze({
+    // 認証・アカウント管理
+    REGISTER: "REGISTER",
+    LOGIN: "LOGIN",
+    VERIFY_TOKEN: "VERIFY_TOKEN",
+    LOGOUT: "LOGOUT",
+
     // 育成
     GET_PROFESSOR_INFO: "GET_PROFESSOR_INFO",
     GET_SKILL_LIST: "GET_SKILL_LIST",

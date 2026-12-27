@@ -19,7 +19,7 @@ class GameClient {
   }
 
   async login(userId, password) {
-    const result = await this.sendClientManagementMessage("LOGIN", { userId, password });
+    const result = await this.sendClientManagementMessage(T.LOGIN, { userId, password });
     this.token = result.token ?? null;
     this.user = result.user;
     this.trainedProfessors = [...result.trainedProfessors];
@@ -27,7 +27,7 @@ class GameClient {
   }
 
   async register(userId, password) {
-    const result = await this.sendClientManagementMessage("REGISTER", { userId, password });
+    const result = await this.sendClientManagementMessage(T.REGISTER, { userId, password });
     this.token = result.token ?? null;
     this.user = result.user;
     this.trainedProfessors = [...result.trainedProfessors];
@@ -37,7 +37,7 @@ class GameClient {
   async logout() {
     try {
       if (this.token) {
-        await this.sendClientManagementMessage("LOGOUT", { token: this.token });
+        await this.sendClientManagementMessage(T.LOGOUT, { token: this.token });
       }
     } finally {
       this.token = null;
