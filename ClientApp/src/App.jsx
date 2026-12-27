@@ -17,32 +17,7 @@ const gameClient = new GameClient(
 );
 
 function App() {
-  const handleLogin = async (userId, password) => {
-    try {
-      return await gameClient.login(userId, password);
-    } catch (error) {
-      console.error("ログイン失敗:", error);
-      return { ok: false, error: error.message };
-    }
-  };
-
-  const handleRegister = async (userId, password) => {
-    try {
-      return await gameClient.register(userId, password);
-    } catch (error) {
-      console.error("アカウント作成失敗:", error);
-      return { ok: false, error: error.message };
-    }
-  };
-
-  return (
-    <ScreenManager
-      gameClient={gameClient}
-      onLogin={handleLogin}
-      onRegister={handleRegister}
-      onLogout={() => gameClient.logout()}
-    />
-  );
+  return <ScreenManager gameClient={gameClient} />;
 }
 
 export default App;

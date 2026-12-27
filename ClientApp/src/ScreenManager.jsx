@@ -47,7 +47,7 @@ const firstScreen = () => {
   return import.meta.env.DEV && Object.values(SCREEN).includes(name) ? name : SCREEN.LOGIN;
 };
 
-function ScreenManager({ gameClient, onLogin, onRegister, onLogout }) {
+function ScreenManager({ gameClient }) {
   const [currentScreen, setCurrentScreen] = useState(firstScreen);
   const [previousScreen, setPreviousScreen] = useState(SCREEN.MODE_SELECT);
   const [loginError, setLoginError] = useState("");
@@ -120,21 +120,30 @@ function ScreenManager({ gameClient, onLogin, onRegister, onLogout }) {
   const battleProfessor = trainedProfessors?.find((item) => item.professorId === gameClient.selectedBattleProfessorId);
   const rankingRows = user ? [...DUMMY_RANKING.filter((row) => row.userId !== user.userId), user] : undefined;
 
+  const handleAuth = async (request, setError, fallback) => {
+    setError("");
+    try {
+      const result = await request();
+      if (result?.ok) {
+        moveToScreen(SCREEN.TITLE);
+      } else {
+        setError(result?.error || fallback);
+      }
+    } catch (error) {
+      setError(error.message || fallback);
+    }
+  };
+
   const renderScreen = () => {
     switch (currentScreen) {
       case SCREEN.REGISTER:
         return (
           <RegisterScreen
-            onRegister={async (userId, password) => {
-              setRegisterError("");
-              const result = await onRegister(userId, password);
-
-              if (result?.ok) {
-                moveToScreen(SCREEN.TITLE);
-              } else {
-                setRegisterError(result?.error || "アカウント作成に失敗しました");
-              }
-            }}
+            onRegister={(userId, password) => handleAuth(
+              () => gameClient.register(userId, password),
+              setRegisterError,
+              "アカウント作成に失敗しました"
+            )}
             onMoveToLogin={() => moveToScreen(SCREEN.LOGIN)}
             errorMessage={registerError}
           />
@@ -143,16 +152,11 @@ function ScreenManager({ gameClient, onLogin, onRegister, onLogout }) {
       case SCREEN.LOGIN:
         return (
           <LoginScreen
-            onLogin={async (userId, password) => {
-              setLoginError("");
-              const result = await onLogin(userId, password);
-
-              if (result?.ok) {
-                moveToScreen(SCREEN.TITLE);
-              } else {
-                setLoginError(result?.error || "ログインに失敗しました");
-              }
-            }}
+            onLogin={(userId, password) => handleAuth(
+              () => gameClient.login(userId, password),
+              setLoginError,
+              "ログインに失敗しました"
+            )}
             onMoveToRegister={() => moveToScreen(SCREEN.REGISTER)}
             errorMessage={loginError}
           />
@@ -165,7 +169,7 @@ function ScreenManager({ gameClient, onLogin, onRegister, onLogout }) {
             onStartGame={() => moveToScreen(SCREEN.MODE_SELECT)}
             onLogout={async () => {
               try {
-                await onLogout();
+                await gameClient.logout();
               } catch (error) {
                 console.error("ログアウト失敗:", error);
               }
