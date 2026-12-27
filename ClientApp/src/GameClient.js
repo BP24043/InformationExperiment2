@@ -1,9 +1,11 @@
-import { DUMMY_EVENT_DETAILS, DUMMY_QUIZ, DUMMY_QUIZ_RESULT } from "./data/dummyData.js";
-import { addStatus, applyAllocation, randomAllocation } from "./utils/status.js";
+import { MessageType as T } from "../../SharedMessage/MessageType.js";
+import { STATUS_KEYS } from "./utils/status.js";
+
+// 画面の criticalRate などをサーバーの CRITICAL_RATE 形式に対応させる。
+const statusCode = (key) => key.replace(/[A-Z]/g, "_$&").toUpperCase();
 
 class GameClient {
   constructor(clientManagementConnection, applicationConnection = null) {
-    this.connection = clientManagementConnection;
     this.clientManagementConnection = clientManagementConnection;
     this.applicationConnection = applicationConnection;
     this.user = null;
@@ -14,35 +16,34 @@ class GameClient {
     this.isMatching = false;
     this.selectedBattleSkillId = null;
     this.lastBattleReaction = null;
-    
   }
 
-  // ユーザーIDとパスワードを使ってログインする処理
   async login(userId, password) {
-    const result = await this.connection.send("LOGIN", {
-      userId,
-      password,
-    });
-
+    const result = await this.sendClientManagementMessage("LOGIN", { userId, password });
     this.token = result.token ?? null;
     this.user = result.user;
     this.trainedProfessors = [...result.trainedProfessors];
-    return {
-      ok: true,
-      ...result,
-    };
+    return { ok: true, ...result };
   }
 
-  // ログイン中のユーザー情報を削除してログアウトする処理
+  async register(userId, password) {
+    const result = await this.sendClientManagementMessage("REGISTER", { userId, password });
+    this.token = result.token ?? null;
+    this.user = result.user;
+    this.trainedProfessors = [...result.trainedProfessors];
+    return { ok: true, ...result };
+  }
+
   async logout() {
     try {
       if (this.token) {
-        await this.connection.send("LOGOUT", { token: this.token });
+        await this.sendClientManagementMessage("LOGOUT", { token: this.token });
       }
     } finally {
       this.token = null;
       this.user = null;
       this.trainedProfessors = [];
+      this.resetTraining();
     }
   }
 
@@ -62,128 +63,102 @@ class GameClient {
     return this.applicationConnection.send(type, data);
   }
 
-
-  // 入力されたユーザー情報を使ってアカウントを作成する処理
-  async register(userId, password) {
-    const result = await this.connection.send("REGISTER", {
-      userId,
-      password,
-    });
-
-    this.user = result.user;
-    this.trainedProfessors = [...result.trainedProfessors];
-    return {
-      ok: true,
-      ...result,
-    };
-  }
-
-  // 育成する教授の種類を選択する処理
   async selectTrainingProfessor(professorTypeId) {
     this.selectedTrainingProfessorTypeId = professorTypeId;
     return { ok: true, professorTypeId };
   }
 
-  // 育成で使用するスキルを決定する処理
   async decideTrainingSkills(skillIds) {
     this.selectedTrainingSkillIds = skillIds;
     return { ok: true, skillIds };
-
   }
 
-  // 発生したイベントの選択肢を選ぶ処理
-  // 仮：サーバとつなぐまではダミーのイベント内容を返す
-  async selectEvent(eventId) {
-    this.selectedEventId = eventId;
-    this.currentEvent = DUMMY_EVENT_DETAILS[eventId];
-    return { ok: true, eventId, event: this.currentEvent };
-  }
+  // TODO: 通信仕様の確定後、サーバーから受け取った育成状態を保持する
+  // updateTraining(state) を実装予定。
 
-  // イベントの選択肢を選び、その効果を能力値に反映する処理
-  // 仮：サーバとつなぐまではクライアントで計算する（サーバができたら、サーバが返した能力値に置き換える）
-  async selectEventChoice(choiceIndex, status = this.trainingStatus) {
-    this.selectedEventChoiceIndex = choiceIndex;
-    const event = this.currentEvent ?? DUMMY_EVENT_DETAILS[1];
-    const choice = event.choices[choiceIndex];
-    this.trainingStatus = addStatus(status, choice.up);
-    return { ok: true, choiceIndex, choice, gainedPoints: event.points, status: this.trainingStatus };
-  }
-
-  // 固定イベントを開始する処理（仮：サーバとつなぐまではダミーの問題を出す）
-  async startFixedEvent() {
-    this.fixedEventStarted = true;
-    this.currentQuiz = DUMMY_QUIZ;
-    return { ok: true, quiz: this.currentQuiz };
-  }
-
-  // クイズの選択肢に回答する処理（choiceNo は1始まり）
-  // 不正解なら、獲得ポイントをクライアント側で自動割り振りする（送信は allocatePoints で行う）
-  // 仮：サーバとつなぐまではダミーの正解番号で判定する
-  async answerQuiz(choiceNo, status = this.trainingStatus) {
-    this.quizAnswerChoiceNo = choiceNo;
-    const { correctChoiceNo } = DUMMY_QUIZ_RESULT;
-    const isCorrect = choiceNo === correctChoiceNo;
-    const awardedPoints = (this.currentQuiz ?? DUMMY_QUIZ).rewardPoints;
-    const result = {
-      selectedChoiceNo: choiceNo,
-      correctChoiceNo,
-      isCorrect,
-      awardedPoints,
-      autoAllocation: isCorrect ? null : randomAllocation(awardedPoints, status),
-    };
-    return { ok: true, result };
-  }
-
-  // 育成を始めるときに能力値を初期値にする処理
-  startTraining(baseStatus) {
-    this.trainingStatus = baseStatus;
-  }
-
-  // 教授の能力値にポイントを割り振る処理
-  // 仮：サーバとつなぐまではクライアントで計算する（サーバができたら、サーバが返した能力値に置き換える）
-  async allocatePoints(allocation, status = this.trainingStatus) {
-    this.trainingAllocation = allocation;
-    this.trainingStatus = applyAllocation(status, allocation);
-    return { ok: true, allocation, status: this.trainingStatus };
-  }
-
-  // 育成した教授に名前を付けて保存する処理
-  async saveProfessor(professorName, status = this.trainingStatus) {
-    this.trainingStatus = status;
-
-    const professor = {
-      professorId: this.trainedProfessors.length + 1,
+  async startTraining() {
+    return this.sendApplicationMessage(T.START_TRAINING, {
       typeId: this.selectedTrainingProfessorTypeId,
-      name: professorName,
-      status: this.trainingStatus,
+      skillIds: this.selectedTrainingSkillIds,
+    });
+  }
+
+  async selectEvent() {
+    const { name, choices } = await this.sendApplicationMessage(T.START_EVENT);
+    this.currentEvent = {
+      title: name,
+      choices: choices.map((label, index) => ({ label, choiceId: JSON.stringify([name, index]) })),
+    };
+    return { ok: true, event: this.currentEvent };
+  }
+
+  async selectEventChoice(index) {
+    const choice = this.currentEvent.choices[index];
+    const state = await this.sendApplicationMessage(T.SELECT_CHOICE, { index });
+    this.currentEvent = null;
+    return { ok: true, ...state, status: state.professor, choice: { ...choice, comment: state.comment } };
+  }
+
+  async startFixedEvent() {
+    const { question, choices } = await this.sendApplicationMessage(T.START_QUIZ);
+    const quiz = { question, choices: choices.map((text, index) => ({ text, choiceNo: index + 1 })) };
+    return { ok: true, quiz };
+  }
+
+  async answerQuiz(choiceNo) {
+    // 画面は1始まり、サーバーは0始まり。
+    const state = await this.sendApplicationMessage(T.ANSWER_QUIZ, { index: choiceNo - 1 });
+    const autoAllocation = state.correct ? null : Object.fromEntries(
+      STATUS_KEYS.map((key) => [key, state.allocation[statusCode(key)] ?? 0])
+    );
+    return {
+      ok: true,
+      result: {
+        ...state,
+        selectedChoiceNo: choiceNo,
+        correctChoiceNo: state.correct ? choiceNo : null,
+        isCorrect: state.correct,
+        awardedPoints: autoAllocation
+          ? Object.values(autoAllocation).reduce((sum, value) => sum + value, 0)
+          : state.points,
+        autoAllocation,
+      },
+    };
+  }
+
+  async allocatePoints(allocation) {
+    const state = await this.sendApplicationMessage(T.ALLOCATE, {
+      allocation: Object.fromEntries(Object.entries(allocation).map(([key, value]) => [statusCode(key), value])),
+    });
+    return { ok: true, ...state, status: state.professor };
+  }
+
+  async saveProfessor(professorName, status) {
+    const name = professorName.trim();
+    const { professorId } = await this.sendApplicationMessage(T.TRAINING_FINISH, { name });
+    const professor = {
+      professorId,
+      typeId: this.selectedTrainingProfessorTypeId,
+      name,
+      status,
       skillIds: this.selectedTrainingSkillIds,
       record: { wins: 0, losses: 0, draws: 0 },
     };
-
     this.trainedProfessors.push(professor);
     this.resetTraining();
     return { ok: true, professor };
   }
 
-  // 育成を中断する処理（途中までの育成データは保存しない）
-  // 仮：サーバとつないだら QUIT_TRAINING を送る
   async quitTraining() {
+    await this.sendApplicationMessage(T.QUIT_TRAINING);
     this.resetTraining();
     return { ok: true };
   }
 
-  // 育成中の状態を空に戻す処理
   resetTraining() {
     this.selectedTrainingProfessorTypeId = null;
     this.selectedTrainingSkillIds = [];
-    this.selectedEventId = null;
     this.currentEvent = null;
-    this.selectedEventChoiceIndex = null;
-    this.fixedEventStarted = false;
-    this.currentQuiz = null;
-    this.quizAnswerChoiceNo = null;
-    this.trainingAllocation = null;
-    this.trainingStatus = null;
   }
 
   // 使用する教授を指定してランダムマッチを開始する処理
