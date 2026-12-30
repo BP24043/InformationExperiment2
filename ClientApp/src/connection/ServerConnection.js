@@ -91,12 +91,19 @@ class ServerConnection {
   }
 
   //  サーバーにメッセージを送信し、応答を待つ
-  async send(type, data = {}) {
+  async send(type, data = {}, { requireOpen = false } = {}) {
     if (this.pending) {
       throw new Error("通信中です。しばらくお待ちください");
     }
 
-    await this.connect();
+    // 認証済みの接続が切れた場合、未認証の新しい接続に要求を送らない。
+    if (requireOpen) {
+      if (this.socket?.readyState !== WebSocket.OPEN) {
+        throw new Error("サーバーとの接続が切断されました");
+      }
+    } else {
+      await this.connect();
+    }
 
     const body = JSON.stringify({ type, data });
     return new Promise((resolve, reject) => {

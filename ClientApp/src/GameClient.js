@@ -14,9 +14,19 @@ class GameClient {
     if (this.clientManagementConnection) {
       this.clientManagementConnection.onDisconnect = () => this.clearSession();
     }
+    if (this.applicationConnection) {
+      this.applicationConnection.onDisconnect = () => this.resetApplicationSession();
+    }
+  }
+
+  resetApplicationSession() {
+    // 接続ごとに検証結果と送信待ちの要求を管理する。
+    this.applicationSession = { verification: null, queue: Promise.resolve() };
   }
 
   clearSession() {
+    this.resetApplicationSession();
+    if (this.token) this.applicationConnection?.close();
     this.user = null;
     this.token = null;
     this.trainedProfessors = [];
@@ -29,7 +39,7 @@ class GameClient {
 
 
 
-    async sendClientManagementMessage(type, data = {}) {
+  async sendClientManagementMessage(type, data = {}) {
     if (!this.clientManagementConnection) {
       throw new Error("クライアント管理サーバーの接続先が未設定です");
     }
@@ -42,11 +52,24 @@ class GameClient {
       throw new Error("アプリケーションサーバーの接続先が未設定です");
     }
 
-    return this.applicationConnection.send(type, data);
+    if (!this.token) throw new Error("ログインが必要です");
+    const session = this.applicationSession;
+    if (!await this.verifyToken()) throw new Error("トークン認証に失敗しました");
+
+    // ServerConnection は1件ずつ処理するため、認証後も送信順を保つ。
+    const request = session.queue.then(() => {
+      if (session !== this.applicationSession) {
+        throw new Error("接続が切れたため要求を送信できませんでした");
+      }
+      return this.applicationConnection.send(type, data, { requireOpen: true });
+    });
+    session.queue = request.catch(() => {});
+    return request;
   }
 
   async login(userId, password) {
     const result = await this.sendClientManagementMessage(T.LOGIN, { userId, password });
+    this.clearSession();
     this.token = result.token ?? null;
     this.user = result.user;
     this.trainedProfessors = [...result.trainedProfessors];
@@ -55,6 +78,7 @@ class GameClient {
 
   async register(userId, password) {
     const result = await this.sendClientManagementMessage(T.REGISTER, { userId, password });
+    this.clearSession();
     this.token = result.token ?? null;
     this.user = result.user;
     this.trainedProfessors = [...result.trainedProfessors];
@@ -66,18 +90,28 @@ class GameClient {
     const token = this.token;
     if (!token) return false;
 
-    const result = await this.sendApplicationMessage(T.VERIFY_TOKEN, { token });
-    // 応答を待つ間にログアウトした場合は、古い検証結果を使わない。
-    return this.token === token && result?.valid === true;
+    if (!this.applicationConnection) {
+      throw new Error("アプリケーションサーバーの接続先が未設定です");
+    }
+    const session = this.applicationSession;
+    // 検証中のPromiseを共有し、成功時だけ同じ接続で再利用する。
+    session.verification ??= this.applicationConnection.send(T.VERIFY_TOKEN, { token })
+      .then((result) => result?.valid === true);
+    try {
+      const valid = await session.verification;
+      if (!valid) session.verification = null;
+      return valid && session === this.applicationSession && this.token === token;
+    } catch (error) {
+      session.verification = null;
+      throw error;
+    }
   }
 
   async logout() {
-    try {
-      if (this.token) {
-        await this.sendClientManagementMessage(T.LOGOUT, { token: this.token });
-      }
-    } finally {
-      this.clearSession();
+    const token = this.token;
+    this.clearSession();
+    if (token) {
+      await this.sendClientManagementMessage(T.LOGOUT, { token });
     }
   }
 
