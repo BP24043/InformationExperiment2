@@ -115,7 +115,18 @@ class GameClient {
     }
   }
 
+  // 育成開始前に選択できる教授の種類を取得する。
+  async getProfessorInfo() {
+    const { list } = await this.sendApplicationMessage(T.GET_PROFESSOR_INFO);
+    if (!Array.isArray(list)) throw new Error("教授情報の応答形式が不正です");
+    return list;
+  }
 
+  async getSkillList() {
+    const { list } = await this.sendApplicationMessage(T.GET_SKILL_LIST);
+    if (!Array.isArray(list)) throw new Error("スキル一覧の応答形式が不正です");
+    return list;
+  }
 
   async selectTrainingProfessor(professorTypeId) {
     this.selectedTrainingProfessorTypeId = professorTypeId;
