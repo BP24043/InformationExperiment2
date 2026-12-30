@@ -32,14 +32,44 @@ class GameClient {
   }
 
   handleNotification(type, data) {
+    // 画面側の通知処理からも更新後の状態を参照できるようにする。
+    switch (type) {
+      case T.MATCH_FOUND:
+        this.resetBattle(this.selectedBattleProfessorId);
+        this.matchInfo = data;
+        break;
+      case T.BATTLE_START:
+        this.isMatching = false;
+        this.battleStart = data;
+        break;
+      case T.TURN_RESULT:
+        this.lastTurnResult = data;
+        this.selectedBattleSkillId = null;
+        break;
+      case T.RECEIVE_REACTION:
+        this.lastOpponentReaction = data.reactionType;
+        break;
+      case T.BATTLE_END:
+        this.battleResult = data;
+        this.selectedBattleSkillId = null;
+        this.isMatching = false;
+        break;
+      case T.OPPONENT_DISCONNECTED:
+        this.opponentDisconnected = true;
+        this.selectedBattleSkillId = null;
+        this.isMatching = false;
+        break;
+      default:
+        if (!this.notificationHandlers.has(type)) console.warn("未対応の通知です", type);
+    }
     const handler = this.notificationHandlers.get(type);
     if (handler) handler(data);
-    else console.warn("未対応の通知です", type);
   }
 
   resetApplicationSession() {
     // 接続ごとに検証結果と送信待ちの要求を管理する。
     this.applicationSession = { verification: null, queue: Promise.resolve() };
+    this.resetBattle();
   }
 
   clearSession() {
@@ -49,10 +79,6 @@ class GameClient {
     this.token = null;
     this.trainedProfessors = [];
     this.resetTraining();
-    this.selectedBattleProfessorId = null;
-    this.isMatching = false;
-    this.selectedBattleSkillId = null;
-    this.lastBattleReaction = null;
   }
 
 
@@ -244,29 +270,56 @@ class GameClient {
     this.currentEvent = null;
   }
 
-  // 使用する教授を指定してランダムマッチを開始する処理
-  async startRandomMatch(professorId) {
+  resetBattle(professorId = null) {
     this.selectedBattleProfessorId = professorId;
-    this.isMatching = true;
-    return { ok: true, professorId };
+    this.isMatching = false;
+    this.matchInfo = null;
+    this.battleStart = null;
+    this.selectedBattleSkillId = null;
+    this.lastBattleReaction = null;
+    this.lastOpponentReaction = null;
+    this.lastTurnResult = null;
+    this.battleResult = null;
+    this.opponentDisconnected = false;
+  }
+
+  // 受付後は MATCH_FOUND を待つ。受付応答だけで対戦を開始しない。
+  async startRandomMatch(professorId) {
+    const previousMatch = this.matchInfo;
+    const previousStart = this.battleStart;
+    const result = await this.sendApplicationMessage(T.REQUEST_RANDOM_MATCH, { professorId });
+    if (!result.ok) return result;
+    // 受付より先に成立通知が届いた場合は待機状態に戻さない。
+    if (this.matchInfo === previousMatch && this.battleStart === previousStart) {
+      this.resetBattle();
+      this.isMatching = true;
+    }
+    this.selectedBattleProfessorId = professorId;
+    return { ...result, professorId };
   }
 
   // ランダムマッチをキャンセルする処理
   async cancelMatch() {
-    this.isMatching = false;
-    return { ok: true };
+    const result = await this.sendApplicationMessage(T.CANCEL_MATCH);
+    if (result.ok && this.isMatching) this.resetBattle();
+    return result;
   }
 
   // 対戦中に使用するスキルを選択する処理
   async selectBattleSkill(skillId) {
-    this.selectedBattleSkillId = skillId;
-    return { ok: true, skillId };
+    const previousTurn = this.lastTurnResult;
+    const result = await this.sendApplicationMessage(T.USE_SKILL, { skillId });
+    if (result.ok && this.lastTurnResult === previousTurn && !this.battleResult && !this.opponentDisconnected) {
+      this.selectedBattleSkillId = skillId;
+    }
+    return { ...result, skillId };
   }
 
   // 対戦相手へリアクションを送信する処理
   async sendReaction(reactionType) {
-    this.lastBattleReaction = reactionType;
-    return { ok: true, reactionType };
+    const result = await this.sendApplicationMessage(T.SEND_REACTION, { reactionType });
+    if (result.ok) this.lastBattleReaction = reactionType;
+    return { ...result, reactionType };
   }
 
 
