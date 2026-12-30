@@ -75,7 +75,7 @@ class AuthManager {
 
     return {
       account,
-      token: this.tokenManager.create(userId),
+      token: this.tokenManager.create(account.userId),
     };
   }
 }

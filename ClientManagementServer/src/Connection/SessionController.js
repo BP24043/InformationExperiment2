@@ -65,6 +65,11 @@ class SessionController {
             break;
           }
 
+          // アプリケーションサーバーからの検証接続は、失効時に閉じる。
+          if (data.watch === true) {
+            this.stopWatching?.();
+            this.stopWatching = this.tokenManager.onRevoke(data.token, () => this.ws.close(1008));
+          }
           this.send(T.VERIFY_TOKEN, {
             valid: true,
             user: { userId: result.userId },
@@ -91,6 +96,7 @@ class SessionController {
   }
 
   onDisconnect() {
+    this.stopWatching?.();
     this.tokenManager.revoke(this.token);
     this.token = null;
     this.clientManager.remove(this.ws);
