@@ -4,10 +4,11 @@ class ServerConnection {
   constructor(url = import.meta.env?.VITE_WS_URL || "ws://localhost:8001") {
     this.url = url;
     this.socket = null;  //現在のWebSocketURL
-    this.pending = null;  //送信中のリクエスト
+    this.pending = null;  //現在待っている返事
     this.connectionPromise = null;  //接続完了待ち
     this.connectionReject = null;  //接続失敗時の処理
     this.onDisconnect = null;  //切断時に呼ばれる
+    this.onNotification = null; //サーバーから突然届いた通知を処理する
   }
 
   connect() {
@@ -54,17 +55,28 @@ class ServerConnection {
           return;
         }
 
-        if (message.type === T.ERROR) {
+        if (typeof message?.type !== "string" || !message.type.trim()) {
+          this.close("サーバーから不正なメッセージを受信しました");
+          return;
+        }
+
+        if (this.pending && message.type === T.ERROR) {
           this.finish(new Error(message.data?.message || "サーバー処理に失敗しました"));
           return;
         }
 
-        if (message.type !== this.pending?.type || !message.data) {
-          this.close("サーバーから予期しない応答を受信しました");
+        if (message.data == null) {
+          this.close("サーバーから不正なメッセージを受信しました");
           return;
         }
 
-        this.finish(null, message.data);
+        // 要求と同じ種類の応答だけが待機中のPromiseを完了させる。
+        if (message.type === this.pending?.type) {
+          this.finish(null, message.data);
+          return;
+        }
+
+        this.onNotification?.(message.type, message.data);
       });
 
       //接続エラー時に呼ばれる

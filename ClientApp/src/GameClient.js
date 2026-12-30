@@ -8,6 +8,7 @@ class GameClient {
   constructor(clientManagementConnection, applicationConnection = null) {
     this.clientManagementConnection = clientManagementConnection;
     this.applicationConnection = applicationConnection;
+    this.notificationHandlers = new Map();
     this.clearSession();
 
     // 管理サーバーとの接続が切れると、その接続のトークンは失効する。
@@ -16,7 +17,24 @@ class GameClient {
     }
     if (this.applicationConnection) {
       this.applicationConnection.onDisconnect = () => this.resetApplicationSession();
+      this.applicationConnection.onNotification = (type, data) => this.handleNotification(type, data);
     }
+  }
+
+  // 通知の種類ごとに処理を登録し、解除用の関数を返す。
+  onNotification(type, handler) {
+    this.notificationHandlers.set(type, handler);
+    return () => {
+      if (this.notificationHandlers.get(type) === handler) {
+        this.notificationHandlers.delete(type);
+      }
+    };
+  }
+
+  handleNotification(type, data) {
+    const handler = this.notificationHandlers.get(type);
+    if (handler) handler(data);
+    else console.warn("未対応の通知です", type);
   }
 
   resetApplicationSession() {
